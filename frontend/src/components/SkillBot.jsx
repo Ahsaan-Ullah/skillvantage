@@ -14,7 +14,7 @@ const SUGGESTIONS = [
   { text: 'Suggest a new skill for me', icon: Lightbulb },
 ];
 
-const storageKey = (userId) => `skillswap.chat.${userId}`;
+const storageKey = (userId) => `skillvantage.chat.${userId}`;
 const time = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 let nextId = Date.now();
 
@@ -34,8 +34,8 @@ const pick = (offered, wanted) =>
 
 function BotAvatar({ size = 'h-8 w-8', icon = 15 }) {
   return (
-    <span className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_4px_12px_rgba(91,76,245,0.35)]`}>
-      <Sparkles size={icon} strokeWidth={2.25} />
+    <span className={`flex ${size} shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_4px_12px_rgba(0,86,210,0.35)]`}>
+      <Sparkles size={icon} />
     </span>
   );
 }
@@ -128,7 +128,7 @@ function BotMessage({ msg, matches, onRequest, onTyped, onCopy }) {
 function UserMessage({ msg }) {
   return (
     <div className="flex animate-fade-up flex-col items-end">
-      <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-brand px-3.5 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-wrap text-white shadow-[0_6px_16px_rgba(91,76,245,0.25)]">
+      <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-brand px-3.5 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-wrap text-white shadow-[0_6px_16px_rgba(0,86,210,0.25)]">
         {msg.content}
       </div>
       <span className="mt-1 pr-1 text-[10px] text-muted">{time(msg.ts)}</span>
@@ -241,7 +241,7 @@ export default function SkillBot() {
           </div>
           <button onClick={() => setMessages([])} disabled={!messages.length || sending}
             className="rounded-full p-2 text-muted transition hover:bg-page hover:text-ink disabled:opacity-40" aria-label="Clear chat" title="Clear chat">
-            <RotateCcw size={17} />
+            <RotateCcw size={18} />
           </button>
           <button onClick={() => setOpen(false)} className="rounded-full p-2 text-muted transition hover:bg-page hover:text-ink" aria-label="Close chat" title="Close">
             <X size={19} />
@@ -256,12 +256,12 @@ export default function SkillBot() {
               <h2 className="mt-4 font-display text-xl leading-snug font-semibold text-ink">
                 Hi {firstName}, what do you want to <span className="text-gradient">learn today?</span>
               </h2>
-              <p className="mt-1.5 text-sm text-muted">Ask me in English or Roman Urdu — I&apos;ll find the right students for you.</p>
+              <p className="mt-1.5 text-sm text-muted">I&apos;m SkillBot, your Skillvantage assistant. Ask in English or Roman Urdu and I&apos;ll find the right students for you.</p>
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 {SUGGESTIONS.map(({ text, icon: Icon }) => (
                   <button key={text} onClick={() => send(text)} disabled={sending}
                     className="group flex flex-col items-start gap-2 rounded-xl border border-line bg-white p-3 text-left text-[13px] font-medium text-ink transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft disabled:opacity-50">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft text-primary transition group-hover:bg-brand group-hover:text-white"><Icon size={16} /></span>
+                    <span className="icon-tile transition group-hover:bg-primary group-hover:text-white"><Icon size={20} /></span>
                     {text}
                   </button>
                 ))}
@@ -281,7 +281,7 @@ export default function SkillBot() {
               placeholder="Ask anything in English or Roman Urdu…" aria-label="Message SkillBot"
               className="h-11 min-w-0 flex-1 rounded-full border border-line bg-page px-4 text-sm text-ink transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 focus:outline-none disabled:opacity-60" />
             <button disabled={sending || !input.trim()} aria-label="Send message"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(91,76,245,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(0,86,210,0.35)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
               <SendHorizontal size={18} />
             </button>
           </form>
@@ -298,7 +298,7 @@ export default function SkillBot() {
         </span>
         {!open && <span className="absolute inset-0 animate-ping rounded-full bg-primary/30 [animation-duration:2.4s]" aria-hidden />}
         <button onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close SkillBot' : 'Ask SkillBot'} aria-expanded={open}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-[0_10px_30px_rgba(91,76,245,0.45)] transition duration-300 hover:scale-105 md:h-16 md:w-16">
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-brand-gradient text-white shadow-[0_10px_30px_rgba(0,86,210,0.45)] transition duration-300 hover:scale-105 md:h-16 md:w-16">
           <span className={`transition duration-300 ${open ? 'rotate-90' : ''}`}>{open ? <X size={26} /> : <Sparkles size={26} />}</span>
         </button>
       </div>

@@ -62,7 +62,7 @@ export default function NotificationBell() {
               <div className="flex flex-col items-center gap-2 px-4 py-6 text-center">
                 <Inbox size={22} className="text-muted" />
                 <p className="text-sm text-muted">No pending requests. Propose a swap to your best match and it will show up for them here.</p>
-                <Link to="/matches" onClick={() => setOpen(false)} className="btn-outline btn-sm">Find a match <ArrowRight size={13} /></Link>
+                <Link to="/matches" onClick={() => setOpen(false)} className="btn-outline btn-sm">Find a match <ArrowRight size={18} /></Link>
               </div>
             ) : incoming.map((ex) => (
               <div key={ex.id} className="rounded-xl p-3 hover:bg-page">
@@ -75,8 +75,8 @@ export default function NotificationBell() {
                     </p>
                     {ex.message && <p className="mt-1 line-clamp-2 text-xs italic text-muted">“{ex.message}”</p>}
                     <div className="mt-2 flex gap-2">
-                      <button className="btn-primary btn-sm px-3!" disabled={busyId === ex.id} onClick={() => act(ex, 'accepted')}><Check size={13} /> Accept</button>
-                      <button className="btn-danger btn-sm px-3!" disabled={busyId === ex.id} onClick={() => act(ex, 'rejected')}><X size={13} /> Reject</button>
+                      <button className="btn-primary btn-sm px-3!" disabled={busyId === ex.id} onClick={() => act(ex, 'accepted')}><Check size={18} /> Accept</button>
+                      <button className="btn-danger btn-sm px-3!" disabled={busyId === ex.id} onClick={() => act(ex, 'rejected')}><X size={18} /> Reject</button>
                     </div>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export default function NotificationBell() {
             ))}
           </div>
           <Link to="/dashboard" onClick={() => setOpen(false)} className="flex items-center justify-center gap-1 border-t border-line py-3 text-xs font-semibold text-primary hover:bg-page">
-            Open exchange dashboard <ArrowRight size={13} />
+            Open exchange dashboard <ArrowRight size={18} />
           </Link>
         </div>
       )}

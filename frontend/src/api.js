@@ -7,8 +7,8 @@ export class ApiError extends Error {
 
 // Mutations broadcast a window event so independent widgets (navbar bell, dashboard,
 // search) can refresh without a global store.
-export const EXCHANGES_CHANGED = 'skillswap:exchanges-changed';
-export const STUDENTS_CHANGED = 'skillswap:students-changed';
+export const EXCHANGES_CHANGED = 'skillvantage:exchanges-changed';
+export const STUDENTS_CHANGED = 'skillvantage:students-changed';
 const emit = (name) => (data) => { window.dispatchEvent(new Event(name)); return data; };
 
 async function request(path, { method = 'GET', body } = {}) {

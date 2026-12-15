@@ -10,7 +10,7 @@ export function Avatar({ student, size = 'md', ring = false, className = '' }) {
   const [failed, setFailed] = useState(false);
   const name = student?.name || '?';
   const initials = name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
-  const color = student?.avatarColor || '#5b4cf5';
+  const color = student?.avatarColor || '#0056d2';
   return (
     <div
       className={`${AVATAR_SIZES[size]} relative flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold ${ring ? 'ring-4 ring-white' : ''} ${className}`}
@@ -44,7 +44,7 @@ export function CategoryBadge({ category, className = '' }) {
   const Icon = CATEGORY_ICONS[category];
   return (
     <span className={`pill ${CATEGORY_STYLES[category] || 'bg-slate-100 text-slate-700'} ${className}`}>
-      {Icon && <Icon size={12} strokeWidth={2.5} />}
+      {Icon && <Icon size={12} />}
       {category}
     </span>
   );
@@ -57,7 +57,7 @@ export function SkillBadge({ skill, onRemove }) {
       {skill.level && <span className="opacity-60">· {skill.level}</span>}
       {onRemove && (
         <button type="button" onClick={onRemove} className="ml-0.5 rounded-full p-0.5 hover:bg-white/70 hover:text-red-600" aria-label={`Remove ${skill.name}`}>
-          <X size={12} strokeWidth={2.5} />
+          <X size={12} />
         </button>
       )}
     </span>
@@ -75,15 +75,15 @@ export function AIBadge({ off = false, className = '' }) {
       title={off ? 'AI unavailable — non-AI fallback shown' : 'AI-powered'}
       className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white ${off ? 'bg-slate-400' : 'bg-brand'} ${className}`}
     >
-      <Sparkles size={10} strokeWidth={3} /> AI{off && ' off'}
+      <Sparkles size={10} /> AI{off && ' off'}
     </span>
   );
 }
 
 export function SwapIcon({ size = 18, animated = false, className = '' }) {
   return (
-    <span className={`inline-flex items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(91,76,245,0.35)] ${className}`}>
-      <ArrowLeftRight size={size} strokeWidth={2.5} className={animated ? 'animate-swap' : ''} />
+    <span className={`inline-flex items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgba(0,86,210,0.35)] ${className}`}>
+      <ArrowLeftRight size={size} className={animated ? 'animate-swap' : ''} />
     </span>
   );
 }
@@ -93,16 +93,18 @@ export function MatchRing({ score, size = 64, mutual = true }) {
   const stroke = 6;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const color = mutual ? '#10b981' : '#f59e0b';
+  // Accent ring for mutual matches, primary for one-way.
+  const color = mutual ? '#FF7A59' : '#0056D2';
+  const textColor = mutual ? '#C2410C' : '#0056D2';
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} aria-label={`${score}% match`}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#eef0f5" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E6E9F0" strokeWidth={stroke} />
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - score / 100)} style={{ transition: 'stroke-dashoffset 1s ease' }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="font-display text-sm font-bold" style={{ color, fontSize: size / 4.6 }}>{score}%</span>
+        <span className="font-display text-sm font-bold" style={{ color: textColor, fontSize: size / 4.6 }}>{score}%</span>
         {size >= 64 && <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">match</span>}
       </div>
     </div>
@@ -114,7 +116,7 @@ export function ErrorBox({ error }) {
   const list = error.errors?.length ? error.errors : [error.message || String(error)];
   return (
     <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
-      <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+      <AlertTriangle size={18} className="mt-0.5 shrink-0" />
       <div>{list.map((e) => <div key={e}>{e}</div>)}</div>
     </div>
   );
@@ -180,8 +182,8 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
 /** Inner-page header band with breadcrumbs. */
 export function PageHeader({ title, subtitle, crumbs = [], children }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-primary-soft via-white to-fuchsia-50">
-      <div className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-orchid/10 blur-3xl" />
+    <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-tint via-white to-white">
+      <div className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
       <div className="container-page relative py-8 sm:py-10">
         <nav className="mb-2 flex flex-wrap items-center gap-1 text-xs font-medium text-muted" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-primary">Home</Link>

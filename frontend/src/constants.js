@@ -15,13 +15,13 @@ export const CATEGORY_ICONS = {
 };
 
 export const CATEGORY_STYLES = {
-  Programming: 'bg-indigo-50 text-indigo-700',
-  Design: 'bg-pink-50 text-pink-700',
+  Programming: 'bg-tint text-primary',
+  Design: 'bg-orange-50 text-orange-700',
   Video: 'bg-rose-50 text-rose-700',
   Marketing: 'bg-amber-50 text-amber-700',
   Writing: 'bg-emerald-50 text-emerald-700',
   Languages: 'bg-sky-50 text-sky-700',
-  Music: 'bg-fuchsia-50 text-fuchsia-700',
+  Music: 'bg-teal-50 text-teal-700',
   Business: 'bg-slate-100 text-slate-700',
 };
 

@@ -98,7 +98,7 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
         {noSkills ? (
           <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
             Add at least one skill you can teach before proposing a swap.
-            <Link to="/onboarding" onClick={onClose} className="btn-primary btn-sm mt-3 w-full"><GraduationCap size={14} /> Add my skills <ArrowRight size={14} /></Link>
+            <Link to="/onboarding" onClick={onClose} className="btn-primary btn-sm mt-3 w-full"><GraduationCap size={18} /> Add my skills <ArrowRight size={18} /></Link>
           </div>
         ) : (
           <>
@@ -106,11 +106,11 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
               <div className="rounded-2xl border border-line bg-page p-3">
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="rounded-xl bg-white p-3">
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-success"><GraduationCap size={13} /> You teach</div>
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-success"><GraduationCap size={18} /> You teach</div>
                     <div className="mt-1 font-semibold text-ink">{form.offeredSkill || '—'}</div>
                   </div>
                   <div className="rounded-xl bg-white p-3">
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-primary"><BookOpen size={13} /> You learn</div>
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-primary"><BookOpen size={18} /> You learn</div>
                     <div className="mt-1 font-semibold text-ink">{form.requestedSkill || '—'}</div>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
             ) : (
               <div className="space-y-3">
                 <div>
-                  <label className="label flex items-center gap-1.5" htmlFor="teach"><GraduationCap size={15} className="text-success" /> I will teach</label>
+                  <label className="label flex items-center gap-1.5" htmlFor="teach"><GraduationCap size={18} className="text-success" /> I will teach</label>
                   <select id="teach" className="input" value={form.offeredSkill} onChange={set('offeredSkill')}>
                     <option value="">Select one of your skills…</option>
                     {user.offeredSkills.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.level})</option>)}
@@ -129,7 +129,7 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
                   {fieldErrors.offeredSkill && <p className="field-error">{fieldErrors.offeredSkill}</p>}
                 </div>
                 <div>
-                  <label className="label flex items-center gap-1.5" htmlFor="learn"><BookOpen size={15} className="text-primary" /> I want to learn</label>
+                  <label className="label flex items-center gap-1.5" htmlFor="learn"><BookOpen size={18} className="text-primary" /> I want to learn</label>
                   <select id="learn" className="input" value={form.requestedSkill} onChange={set('requestedSkill')}>
                     <option value="">Select one of {targetFirst}&apos;s skills…</option>
                     {target.offeredSkills.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.level})</option>)}

@@ -29,4 +29,4 @@ app.use((err, _req, res, _next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`SkillSwap API on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`Skillvantage API on http://localhost:${PORT}`));

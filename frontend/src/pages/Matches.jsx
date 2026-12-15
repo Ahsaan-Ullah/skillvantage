@@ -38,7 +38,7 @@ export default function Matches() {
           {TABS.map((t) => (
             <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${tab === t.key ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-line hover:text-primary'}`}>
-              {t.key === 'mutual' && <Sparkles size={13} className="mr-1 inline" />}{t.label}
+              {t.key === 'mutual' && <Sparkles size={18} className="mr-1 inline" />}{t.label}
               {matches && <span className="ml-1.5 opacity-60">{count(t.key)}</span>}
             </button>
           ))}
@@ -57,7 +57,7 @@ export default function Matches() {
             ) : (
               <Empty icon={Users} title="No matches yet"
                 action={<Link to={user.offeredSkills.length && user.desiredSkills.length ? '/marketplace' : '/onboarding'} className="btn-primary btn-sm">
-                  {user.offeredSkills.length && user.desiredSkills.length ? 'Browse all skills' : 'Set up my skills'} <ArrowRight size={14} />
+                  {user.offeredSkills.length && user.desiredSkills.length ? 'Browse all skills' : 'Set up my skills'} <ArrowRight size={18} />
                 </Link>}>
                 {user.offeredSkills.length && user.desiredSkills.length
                   ? 'Nobody teaches what you want yet. Browse the marketplace and add a popular skill to your learning list.'

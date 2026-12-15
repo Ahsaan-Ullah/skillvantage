@@ -1,7 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api } from './api';
 
-const KEY = 'skillswap.userId';
+const KEY = 'skillvantage.userId';
+const LEGACY_KEY = 'skillswap.userId'; // pre-rebrand sessions
+
+// Carry over a login saved before the rebrand.
+try {
+  const legacy = localStorage.getItem(LEGACY_KEY);
+  if (legacy && !localStorage.getItem(KEY)) localStorage.setItem(KEY, legacy);
+  localStorage.removeItem(LEGACY_KEY);
+} catch { /* storage unavailable */ }
+
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {

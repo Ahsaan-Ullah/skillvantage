@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, CheckCircle2, Search, UserX, Zap } from 'lucide-react';
+import { CheckCircle2, Search, UserX, Zap } from 'lucide-react';
+import Logo from '../components/Logo';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { validateSignup } from '../validate';
@@ -75,12 +76,12 @@ export default function Login() {
       <div className="card grid overflow-hidden lg:grid-cols-5">
         <aside className="relative hidden overflow-hidden bg-brand p-10 text-white lg:col-span-2 lg:block">
           <div className="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15"><ArrowLeftRight size={24} /></span>
+          <span className="inline-flex rounded-2xl bg-white px-3 py-2.5 shadow-soft"><Logo to={null} /></span>
           <h1 className="mt-6 font-display text-3xl leading-tight font-bold">Swap skills,<br />not money.</h1>
-          <p className="mt-3 text-white/80">Join students teaching each other — from Python to poster design.</p>
+          <p className="mt-3 text-white/80">Exchange skills. Gain an advantage. Join students teaching each other, from Python to poster design.</p>
           <ul className="mt-8 space-y-3 text-sm">
             {['Free forever — no payments, ever', 'Smart mutual matching', 'AI swap plans & SkillBot'].map((t) => (
-              <li key={t} className="flex items-center gap-2"><CheckCircle2 size={17} /> {t}</li>
+              <li key={t} className="flex items-center gap-2"><CheckCircle2 size={18} /> {t}</li>
             ))}
           </ul>
         </aside>
@@ -99,8 +100,8 @@ export default function Login() {
             <>
               <h2 className="font-heading text-2xl">Welcome back</h2>
               <p className="mt-1 text-sm text-muted">Try the demo in one tap, or pick your profile below.</p>
-              <div className="mt-5 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary-soft to-fuchsia-50 p-4">
-                <div className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary"><Zap size={13} /> Quick demo login</div>
+              <div className="mt-5 rounded-2xl border border-primary/20 bg-gradient-to-br from-tint to-white p-4">
+                <div className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary"><Zap size={18} /> Quick demo login</div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {!students && !loadError ? [0, 1].map((i) => <Skeleton key={i} className="h-12 rounded-full!" />)
                     : demo.map((s) => (
@@ -116,7 +117,7 @@ export default function Login() {
               </div>
               <div className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">All students</div>
               <div className="relative mt-2">
-                <Search size={16} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+                <Search size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
                 <input className="input pl-10" placeholder="Search by name or university…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter students" />
               </div>
               <ErrorBox error={loadError} />

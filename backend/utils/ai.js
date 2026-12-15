@@ -24,7 +24,7 @@ export async function chatCompletion(messages, { maxTokens = 800, timeoutMs = DE
       headers: {
         Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
-        'X-Title': 'SkillSwap',
+        'X-Title': 'Skillvantage',
       },
       signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({

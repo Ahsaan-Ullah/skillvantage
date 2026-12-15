@@ -43,13 +43,13 @@ export function MatchCard({ me, match, onPropose, compact = false, meLabel = 'Yo
       <div className="flex items-center gap-3 sm:gap-4">
         <div className="flex shrink-0 items-center">
           <Avatar student={me} size="sm" ring className="sm:h-11 sm:w-11" />
-          <SwapIcon size={13} animated className="z-10 -mx-2 h-7 w-7 sm:h-8 sm:w-8" />
+          <SwapIcon size={18} animated className="z-10 -mx-2 h-7 w-7 sm:h-8 sm:w-8" />
           <Avatar student={other} size="sm" ring className="sm:h-11 sm:w-11" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-heading text-base">{other.name}</h3>
           <p className="truncate text-xs text-muted">{other.department} · {other.university}</p>
-          <span className={`pill mt-1.5 ${mutual ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+          <span className={`pill mt-1.5 ${mutual ? 'bg-accent/10 text-accent-ink' : 'bg-tint text-primary'}`}>
             {mutual ? <><Sparkles size={11} /> Mutual match</> : 'One-way match'}
           </span>
         </div>

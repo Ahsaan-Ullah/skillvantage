@@ -8,27 +8,15 @@ import { CATEGORIES, CATEGORY_ICONS } from '../constants';
 import { Avatar } from './ui';
 import GlobalSearch from './GlobalSearch';
 import NotificationBell from './NotificationBell';
-
-export function Logo({ light = false }) {
-  return (
-    <Link to="/" className="flex items-center gap-2" aria-label="SkillSwap home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white shadow-[0_6px_16px_rgba(91,76,245,0.35)]">
-        <ArrowLeftRight size={18} strokeWidth={2.75} />
-      </span>
-      <span className={`font-display text-xl font-bold tracking-tight ${light ? 'text-white' : 'text-ink'}`}>
-        Skill<span className={light ? 'text-fuchsia-300' : 'text-gradient'}>Swap</span>
-      </span>
-    </Link>
-  );
-}
+import Logo from './Logo';
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-brand text-white">
+    <div className="bg-primary-dark text-white">
       <div className="container-page flex items-center justify-center gap-2 py-2 text-center text-xs font-medium sm:text-sm">
         <span>Swap a skill this week — it&apos;s 100% free</span>
         <Link to="/marketplace" className="inline-flex items-center gap-1 font-semibold underline-offset-4 hover:underline">
-          Start now <ArrowRight size={14} />
+          Start now <ArrowRight size={18} />
         </Link>
       </div>
     </div>
@@ -51,7 +39,7 @@ function ExploreMenu() {
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open}
         className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary/15">
-        <LayoutGrid size={15} /> Explore <ChevronDown size={14} className={`transition ${open ? 'rotate-180' : ''}`} />
+        <LayoutGrid size={18} /> Explore <ChevronDown size={18} className={`transition ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div className="absolute top-12 left-0 z-50 grid w-80 animate-fade-up grid-cols-2 gap-1 rounded-2xl border border-line bg-white p-2 shadow-lift">
@@ -60,7 +48,7 @@ function ExploreMenu() {
             return (
               <Link key={c} to={`/marketplace?category=${c}`} onClick={() => setOpen(false)}
                 className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary">
-                <Icon size={16} className="text-primary" /> {c}
+                <span className="icon-tile"><Icon size={20} /></span> {c}
               </Link>
             );
           })}
@@ -87,7 +75,7 @@ function UserMenu() {
       <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pr-3 pl-1 hover:border-primary/30" aria-expanded={open}>
         <Avatar student={user} size="sm" />
         <span className="hidden max-w-28 truncate text-sm font-semibold lg:inline">{user.name.split(' ')[0]}</span>
-        <ChevronDown size={14} className="text-muted" />
+        <ChevronDown size={18} className="text-muted" />
       </button>
       {open && (
         <div className="absolute top-13 right-0 z-50 w-56 animate-fade-up rounded-2xl border border-line bg-white p-2 shadow-lift">
@@ -95,9 +83,9 @@ function UserMenu() {
             <div className="truncate text-sm font-semibold">{user.name}</div>
             <div className="truncate text-xs text-muted">{user.email}</div>
           </div>
-          <Link to="/profile" onClick={() => setOpen(false)} className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-page"><User size={15} /> My profile</Link>
-          <Link to="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-page"><ArrowLeftRight size={15} /> My exchanges</Link>
-          <button onClick={() => { logout(); navigate('/'); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50"><LogOut size={15} /> Log out</button>
+          <Link to="/profile" onClick={() => setOpen(false)} className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-page"><User size={18} /> My profile</Link>
+          <Link to="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-page"><ArrowLeftRight size={18} /> My exchanges</Link>
+          <button onClick={() => { logout(); navigate('/'); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50"><LogOut size={18} /> Log out</button>
         </div>
       )}
     </div>
@@ -185,7 +173,7 @@ export function Footer() {
   const cols = [
     { title: 'Explore', links: [['Marketplace', '/marketplace'], ['Find matches', '/matches'], ['Exchange dashboard', '/dashboard'], ['My profile', '/profile']] },
     { title: 'Categories', links: CATEGORIES.slice(0, 5).map((c) => [c, `/marketplace?category=${c}`]) },
-    { title: 'Company', links: [['About SkillSwap', '/'], ['How swapping works', '/#how-it-works'], ['Success stories', '/#stories']] },
+    { title: 'Company', links: [['About Skillvantage', '/'], ['How swapping works', '/#how-it-works'], ['Success stories', '/#stories']] },
     { title: 'Support', links: [['Get started', '/login?mode=signup'], ['Log in', '/login'], ['Ask SkillBot', '/matches']] },
   ];
   return (
@@ -210,7 +198,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-wrap items-center justify-between gap-2 py-5 pb-20 text-xs text-slate-500 md:pb-5">
-          <span>© SkillSwap 2026. Made for students, by students.</span>
+          <span>© Skillvantage 2026. Exchange skills. Gain an advantage.</span>
           <span>100% free · No payments, ever</span>
         </div>
       </div>

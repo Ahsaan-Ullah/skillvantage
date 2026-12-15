@@ -44,13 +44,13 @@ function BestMatchBanner({ user, matches, exchanges, onRequest }) {
   if (!best) {
     return (
       <div className="container-page pt-6">
-        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary-soft to-fuchsia-50 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-primary/20 bg-gradient-to-r from-tint to-white p-4 sm:p-5">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-soft"><Target size={20} /></span>
           <div className="min-w-0 flex-1">
             <div className="font-heading text-base">No matches yet, {firstName(user)}</div>
             <p className="text-sm text-muted">Add one skill you teach and one you want to learn. It takes under a minute.</p>
           </div>
-          <Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={14} /></Link>
+          <Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={18} /></Link>
         </div>
       </div>
     );
@@ -60,12 +60,12 @@ function BestMatchBanner({ user, matches, exchanges, onRequest }) {
     && [e.fromId, e.toId].includes(user.id) && [e.fromId, e.toId].includes(best.student.id));
   return (
     <div className="container-page animate-fade-up pt-6">
-      <div className="relative overflow-hidden rounded-2xl bg-brand p-4 text-white shadow-[0_12px_32px_rgba(91,76,245,0.3)] sm:p-5">
+      <div className="relative overflow-hidden rounded-2xl bg-brand p-4 text-white shadow-[0_12px_32px_rgba(0,86,210,0.3)] sm:p-5">
         <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
         <div className="relative flex flex-wrap items-center gap-4">
           <div className="flex shrink-0 items-center">
             <Avatar student={user} size="md" ring className="bg-white" />
-            <span className="z-10 -mx-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary"><ArrowLeftRight size={14} className="animate-swap" /></span>
+            <span className="z-10 -mx-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary"><ArrowLeftRight size={18} className="animate-swap" /></span>
             <Avatar student={best.student} size="md" ring className="bg-white" />
           </div>
           <div className="min-w-0 flex-1">
@@ -81,11 +81,11 @@ function BestMatchBanner({ user, matches, exchanges, onRequest }) {
           </div>
           {open ? (
             <Link to="/dashboard" className="btn w-full bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/25 sm:w-auto">
-              <CheckCircle2 size={15} /> {open.status === 'pending' ? (open.fromId === user.id ? 'Request sent' : 'Respond to request') : 'Swap in progress'} <ArrowRight size={14} />
+              <CheckCircle2 size={18} /> {open.status === 'pending' ? (open.fromId === user.id ? 'Request sent' : 'Respond to request') : 'Swap in progress'} <ArrowRight size={18} />
             </Link>
           ) : (
             <button className="btn w-full bg-white text-primary shadow-soft hover:bg-primary-soft sm:w-auto" onClick={() => onRequest(best)}>
-              <Send size={15} /> Request swap
+              <Send size={18} /> Request swap
             </button>
           )}
         </div>
@@ -112,8 +112,8 @@ function HeroVisual({ pair, skillsCount, completedCount }) {
   const { a, b, aTeaches, bTeaches, score } = pair;
   return (
     <div className="relative mx-auto flex h-[25rem] w-full max-w-lg items-center justify-center sm:h-[28rem]">
-      <div className="absolute inset-6 rounded-[42%_58%_55%_45%/50%_45%_55%_50%] bg-gradient-to-br from-primary/25 via-orchid/15 to-accent/10 blur-2xl" />
-      <div className="absolute inset-10 rounded-[46%_54%_40%_60%/55%_45%_55%_45%] bg-gradient-to-br from-primary-soft to-fuchsia-100" />
+      <div className="absolute inset-6 rounded-[42%_58%_55%_45%/50%_45%_55%_50%] bg-gradient-to-br from-primary/25 via-primary-dark/10 to-accent/10 blur-2xl" />
+      <div className="absolute inset-10 rounded-[46%_54%_40%_60%/55%_45%_55%_45%] bg-brand-gradient opacity-[0.12]" />
       {/* card stack */}
       <div className="absolute top-14 h-56 w-[19rem] rotate-6 rounded-3xl border border-white/60 bg-white/50 sm:w-[22rem]" />
       <div className="absolute top-12 h-60 w-[19rem] -rotate-3 rounded-3xl border border-white/70 bg-white/70 sm:w-[22rem]" />
@@ -127,11 +127,11 @@ function HeroVisual({ pair, skillsCount, completedCount }) {
       </div>
       {/* floating stats */}
       <div className="card absolute top-4 left-0 flex items-center gap-3 px-4 py-3 sm:-left-4">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary"><BookOpen size={20} /></span>
+        <span className="icon-tile"><BookOpen size={20} /></span>
         <div><div className="font-display text-lg font-bold leading-none">+{skillsCount}</div><div className="text-xs text-muted">skills</div></div>
       </div>
       <div className="card absolute right-0 bottom-6 flex items-center gap-3 px-4 py-3 sm:-right-4">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-success"><Trophy size={20} /></span>
+        <span className="icon-tile"><Trophy size={20} /></span>
         <div><div className="font-display text-lg font-bold leading-none">+{completedCount}</div><div className="text-xs text-muted">swaps completed</div></div>
       </div>
     </div>
@@ -151,10 +151,10 @@ function Hero({ user, students, pair, skillsCount, completedCount }) {
             </span>
           </div>
           <h1 className="mt-6 font-display text-5xl leading-[1.05] font-bold tracking-tight text-ink sm:text-6xl lg:text-7xl">
-            Swap Skills,<br /><span className="text-gradient">Not Money</span>
+            Swap Skills,<br /><span className="accent-underline text-primary">Not Money</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Teach what you know, learn what you don&apos;t. SkillSwap pairs university students for free,
+            <span className="font-semibold text-ink">Exchange skills. Gain an advantage.</span> Skillvantage pairs university students for free,
             time-for-time skill exchanges — from Python to graphic design.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -165,7 +165,7 @@ function Hero({ user, students, pair, skillsCount, completedCount }) {
           </div>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
             {['100% free, forever', 'AI-powered matching', 'Verified university students'].map((t) => (
-              <span key={t} className="flex items-center gap-1.5"><CheckCircle2 size={16} className="text-success" /> {t}</span>
+              <span key={t} className="flex items-center gap-1.5"><CheckCircle2 size={18} className="text-success" /> {t}</span>
             ))}
           </div>
         </div>
@@ -195,7 +195,7 @@ function SkillsSection({ students, user, onRequest }) {
         <SectionHeading
           title={<><span className="text-primary">All</span> the <span className="text-primary">skills</span> you need in one place</>}
           subtitle="From code to cameras — learn from fellow students who've already mastered it.">
-          <Link to="/marketplace" className="btn-secondary btn-sm">View all <ArrowRight size={14} /></Link>
+          <Link to="/marketplace" className="btn-secondary btn-sm">View all <ArrowRight size={18} /></Link>
         </SectionHeading>
       </Reveal>
 
@@ -205,7 +205,7 @@ function SkillsSection({ students, user, onRequest }) {
           return (
             <button key={c} role="tab" aria-selected={tab === c} onClick={() => setTab(c)}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition ${tab === c ? 'border-transparent bg-ink text-white' : 'border-line bg-white text-ink hover:border-primary/40 hover:text-primary'}`}>
-              {Icon && <Icon size={15} />} {c}
+              {Icon && <Icon size={18} />} {c}
             </button>
           );
         })}
@@ -249,13 +249,13 @@ function MatchesSection({ user, matches, pair, onPropose }) {
         <Reveal>
           <SectionHeading eyebrow="Smart matching" title="Your best matches"
             subtitle={user ? 'Students who want what you teach — and teach what you want.' : 'Here’s what a perfect mutual match looks like. Log in to see yours.'}>
-            {user && <Link to="/matches" className="btn-secondary btn-sm">All matches <ArrowRight size={14} /></Link>}
+            {user && <Link to="/matches" className="btn-secondary btn-sm">All matches <ArrowRight size={18} /></Link>}
           </SectionHeading>
         </Reveal>
         {loading ? <SkeletonGrid count={3} />
           : user ? (
             matches.length === 0 ? (
-              <Empty icon={Users} title="No matches yet" action={<Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={14} /></Link>}>
+              <Empty icon={Users} title="No matches yet" action={<Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={18} /></Link>}>
                 Next step: add one skill you can teach and one you want to learn. Your swap partners appear instantly.
               </Empty>
             ) : (
@@ -273,7 +273,7 @@ function MatchesSection({ user, matches, pair, onPropose }) {
               <Reveal delay={100} className="space-y-4">
                 <h3 className="font-heading text-xl">{firstName(pair.a)} teaches {pair.aTeaches[0].name}. {firstName(pair.b)} teaches {pair.bTeaches[0].name}.</h3>
                 <p className="text-muted">Both get what they need — no fees, no tutors, just two students helping each other grow. Our matching engine finds these pairs for you automatically.</p>
-                <Link to="/login?mode=signup" className="btn-primary"><UserPlus size={16} /> Find my match</Link>
+                <Link to="/login?mode=signup" className="btn-primary"><UserPlus size={18} /> Find my match</Link>
               </Reveal>
             </div>
           )}
@@ -310,21 +310,21 @@ function GoalsSection({ user, students }) {
           <div className="flex flex-wrap gap-2" role="tablist">
             {FEATURES.map(({ key, label, icon: Icon }) => (
               <button key={key} role="tab" aria-selected={active === key} onClick={() => setActive(key)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${active === key ? 'bg-brand text-white shadow-[0_6px_20px_rgba(91,76,245,0.3)]' : 'bg-white text-ink ring-1 ring-line hover:text-primary'}`}>
-                <Icon size={16} /> {label}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${active === key ? 'bg-brand text-white shadow-[0_6px_20px_rgba(0,86,210,0.3)]' : 'bg-white text-ink ring-1 ring-line hover:text-primary'}`}>
+                <Icon size={18} /> {label}
               </button>
             ))}
           </div>
           <div key={f.key} className="mt-6 animate-fade-up">
-            <h3 className="font-heading text-xl">{f.title}</h3>
+            <div className="flex items-center gap-3"><span className="icon-tile"><f.icon size={20} /></span><h3 className="font-heading text-xl">{f.title}</h3></div>
             <p className="mt-2 leading-relaxed text-muted">{f.text}</p>
             <ul className="mt-4 space-y-2">
-              {f.points.map((p) => <li key={p} className="flex items-center gap-2 text-sm"><CheckCircle2 size={17} className="text-success" /> {p}</li>)}
+              {f.points.map((p) => <li key={p} className="flex items-center gap-2 text-sm"><CheckCircle2 size={18} className="text-success" /> {p}</li>)}
             </ul>
           </div>
         </Reveal>
         <Reveal delay={120} className="relative">
-          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 to-orchid/10 blur-xl" />
+          <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/15 to-primary-dark/10 blur-xl" />
           <div className="relative animate-float">
             {students ? (
               <Suspense fallback={<Skeleton className="h-96 w-full rounded-2xl!" />}><SkillGraph user={user} students={students} /></Suspense>
@@ -343,7 +343,7 @@ function StoriesSection({ exchanges }) {
   return (
     <section className="bg-white py-16" id="stories">
       <div className="container-page">
-        <Reveal><SectionHeading eyebrow="Success stories" title="Recent successful swaps" subtitle="Real exchanges completed on SkillSwap." /></Reveal>
+        <Reveal><SectionHeading eyebrow="Success stories" title="Recent successful swaps" subtitle="Real exchanges completed on Skillvantage." /></Reveal>
         {!exchanges ? <SkeletonGrid count={3} />
           : completed.length === 0 ? (
             <Empty icon={Trophy} title="The first success story could be yours" action={<Link to="/marketplace" className="btn-primary btn-sm">Start a swap</Link>}>
@@ -381,8 +381,8 @@ function CtaBand({ user }) {
   return (
     <section className="container-page pt-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-soft via-white to-fuchsia-50 px-6 py-14 text-center ring-1 ring-line sm:px-12">
-          <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-orchid/15 blur-3xl" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-tint via-white to-white px-6 py-14 text-center ring-1 ring-line sm:px-12">
+          <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-accent/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-primary/15 blur-3xl" />
           <Sparkles className="mx-auto text-primary" size={28} />
           <h2 className="mt-3 font-heading text-3xl sm:text-4xl">Your next skill is <span className="text-gradient">one swap away</span></h2>

@@ -1,4 +1,6 @@
-# SkillSwap
+# Skillvantage
+
+**Exchange skills. Gain an advantage.**
 
 A non-monetary skill-exchange marketplace for university students: teach what you know, learn what you don't. No payments anywhere — every exchange is time-for-time.
 
@@ -22,7 +24,7 @@ End-to-end API test (needs a freshly seeded backend running): `cd backend && npm
 
 ## Design
 
-Premium ed-tech look: Poppins headings + Inter body, indigo-violet → orchid gradient (`#5B4CF5 → #C026D3`), rounded-2xl cards with soft shadows, pill buttons, DiceBear "notionists" avatars (initials fallback), lucide icons, Recharts skill graph. Toasts for every success/error, skeleton loaders and friendly empty states on every page, scroll fade-ins, mobile hamburger + bottom nav.
+Brand: **Skillvantage** logo (`frontend/src/components/Logo.jsx`, favicon in `frontend/public/favicon.svg`). Palette: primary `#0056D2`, primary-dark `#003E9C`, accent `#FF7A59` (match %, highlights), tint `#E8F0FF`, ink `#0B1B3F`, muted `#5B6478`, border `#E6E9F0`, page `#F8FAFC`. Solid primary buttons; a subtle primary→primary-dark gradient only on the hero and the chat launcher. Poppins headings + Inter body, lucide-react icons only (stroke 1.75; 18px inline, 20–22px in 40px tint tiles), DiceBear avatars, Recharts skill graph. Toasts, skeleton loaders and next-step empty states on every page; mobile hamburger + bottom nav. No emojis.
 
 Routes: `/` home (public), `/marketplace` (public, filters via `?q=&category=&level=`), `/login` (`?mode=signup`), and `/matches`, `/dashboard`, `/profile` (log-in required).
 

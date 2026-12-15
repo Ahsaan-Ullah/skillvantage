@@ -59,7 +59,7 @@ export default function GlobalSearch({ className = '', onDone }) {
     <form role="search" onSubmit={submit} className={`relative ${className}`}
       onFocus={() => { clearTimeout(blurTimer.current); setOpen(true); }}
       onBlur={() => { blurTimer.current = setTimeout(() => setOpen(false), 120); }}>
-      <Search size={16} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+      <Search size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
       <input value={q} onChange={(e) => { setQ(e.target.value); setActive(-1); setOpen(true); }} onKeyDown={onKeyDown}
         placeholder="What do you want to learn?" aria-label="Search skills and students" maxLength={60}
         role="combobox" aria-expanded={open} aria-controls={listId} aria-autocomplete="list"
@@ -78,7 +78,7 @@ export default function GlobalSearch({ className = '', onDone }) {
                 return (
                   <button type="button" key={s.name} id={`${listId}-${i}`} role="option" aria-selected={active === i}
                     onMouseDown={(e) => e.preventDefault()} onClick={() => go(items[i].to)} className={itemCls(i)}>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">{Icon && <Icon size={15} />}</span>
+                    <span className="icon-tile">{Icon && <Icon size={20} />}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium text-ink">{s.name}</span>
                       <span className="text-xs text-muted">{s.category} · {s.count} student{s.count === 1 ? '' : 's'}</span>
@@ -115,7 +115,7 @@ export default function GlobalSearch({ className = '', onDone }) {
           )}
           {q.trim() && items.length > 0 && (
             <button type="submit" onMouseDown={(e) => e.preventDefault()} className="mt-1 flex w-full items-center justify-center gap-1 rounded-xl border-t border-line px-3 py-2 text-xs font-semibold text-primary hover:bg-page">
-              See all results for “{q.trim()}” <ArrowRight size={13} />
+              See all results for “{q.trim()}” <ArrowRight size={18} />
             </button>
           )}
         </div>

@@ -8,6 +8,7 @@ import { norm } from '../lib/skills';
 import { useStudents } from '../lib/useStudents';
 import { useToast } from '../components/Toast';
 import { Avatar, ErrorBox, Skeleton } from '../components/ui';
+import Logo from '../components/Logo';
 
 const STEPS = [
   { title: 'About you', icon: UserRound },
@@ -64,7 +65,7 @@ function SkillPicker({ vocabulary, selected, onChange, withLevel, exclude = [], 
   return (
     <div className="space-y-5">
       <form onSubmit={addTyped} className="relative">
-        <Search size={16} className="pointer-events-none absolute top-3.5 left-4 text-muted" />
+        <Search size={18} className="pointer-events-none absolute top-3.5 left-4 text-muted" />
         <input className="input rounded-full! pl-10" value={q} onChange={(e) => { setQ(e.target.value); setError(''); }} maxLength={50}
           placeholder="Type a skill, e.g. Python, Video Editing…" aria-label="Type a skill" autoComplete="off" />
         {text && (
@@ -81,7 +82,7 @@ function SkillPicker({ vocabulary, selected, onChange, withLevel, exclude = [], 
                   <option value="">Category…</option>
                   {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                 </select>
-                <button type="submit" className="btn-primary btn-sm"><Plus size={13} /> Add “{q.trim()}”</button>
+                <button type="submit" className="btn-primary btn-sm"><Plus size={18} /> Add “{q.trim()}”</button>
               </span>
             )}
           </div>
@@ -90,7 +91,7 @@ function SkillPicker({ vocabulary, selected, onChange, withLevel, exclude = [], 
       </form>
 
       <div>
-        <div className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Popular on SkillSwap — tap to add</div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Popular on Skillvantage — tap to add</div>
         <div className="flex flex-wrap gap-2">
           {loading ? Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-8 w-28 rounded-full!" />)
             : popular.map((v) => {
@@ -99,9 +100,9 @@ function SkillPicker({ vocabulary, selected, onChange, withLevel, exclude = [], 
               return (
                 <button type="button" key={v.name} onClick={() => toggle(v)} aria-pressed={on}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition ${on
-                    ? 'border-transparent bg-brand text-white shadow-[0_4px_12px_rgba(91,76,245,0.3)]'
+                    ? 'border-transparent bg-brand text-white shadow-[0_4px_12px_rgba(0,86,210,0.3)]'
                     : 'border-line bg-white text-ink hover:border-primary/40 hover:text-primary'}`}>
-                  {on ? <Check size={14} strokeWidth={3} /> : Icon && <Icon size={14} />} {v.name}
+                  {on ? <Check size={18} /> : Icon && <Icon size={18} />} {v.name}
                 </button>
               );
             })}
@@ -123,7 +124,7 @@ function SkillPicker({ vocabulary, selected, onChange, withLevel, exclude = [], 
                   </select>
                 )}
                 <button type="button" onClick={() => toggle(s)} className="rounded-full p-1.5 text-muted hover:bg-red-50 hover:text-red-600" aria-label={`Remove ${s.name}`}>
-                  <X size={14} />
+                  <X size={18} />
                 </button>
               </li>
             ))}
@@ -187,6 +188,7 @@ export default function Onboarding() {
 
   return (
     <div className="container-page max-w-3xl! py-8 sm:py-12">
+      <div className="mb-6 flex justify-center"><Logo /></div>
       {/* Progress */}
       <div className="mb-6">
         <div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted">
@@ -200,7 +202,7 @@ export default function Onboarding() {
           {STEPS.map((s, i) => (
             <li key={s.title} className={`flex items-center gap-1.5 text-xs font-semibold ${i <= step ? 'text-primary' : 'text-muted'}`}>
               <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${i < step ? 'bg-success text-white' : i === step ? 'bg-brand text-white' : 'bg-slate-100'}`}>
-                {i < step ? <Check size={11} strokeWidth={3} /> : i + 1}
+                {i < step ? <Check size={11} /> : i + 1}
               </span>
               <span className="truncate">{s.title}</span>
             </li>
@@ -210,7 +212,7 @@ export default function Onboarding() {
 
       <section key={step} className="card animate-fade-up p-6 sm:p-8">
         <div className="mb-6 flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary"><StepIcon size={22} /></span>
+          <span className="icon-tile"><StepIcon size={22} /></span>
           <div>
             <h1 className="font-heading text-xl sm:text-2xl">
               {step === 0 && 'Welcome! Let’s set up your profile'}
@@ -258,10 +260,10 @@ export default function Onboarding() {
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
           {step > 0
-            ? <button type="button" className="btn-ghost" onClick={() => { setErrors({}); setStep(step - 1); }}><ArrowLeft size={16} /> Back</button>
+            ? <button type="button" className="btn-ghost" onClick={() => { setErrors({}); setStep(step - 1); }}><ArrowLeft size={18} /> Back</button>
             : <span />}
           <button type="button" className="btn-primary px-6" onClick={next} disabled={saving}>
-            {step < 2 ? <>Continue <ArrowRight size={16} /></> : saving ? 'Finding matches…' : <><Sparkles size={16} /> Show my matches</>}
+            {step < 2 ? <>Continue <ArrowRight size={18} /></> : saving ? 'Finding matches…' : <><Sparkles size={18} /> Show my matches</>}
           </button>
         </div>
       </section>

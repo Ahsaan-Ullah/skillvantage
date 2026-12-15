@@ -21,7 +21,7 @@ function FilterGroup({ title, options, value, onChange, counts, icons }) {
           return (
             <button key={opt || 'all'} onClick={() => onChange(opt)} aria-pressed={active}
               className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm transition ${active ? 'bg-primary-soft font-semibold text-primary' : 'text-ink/80 hover:bg-page'}`}>
-              {Icon && <Icon size={15} className={active ? 'text-primary' : 'text-muted'} />}
+              {Icon && <Icon size={18} className={active ? 'text-primary' : 'text-muted'} />}
               <span className="flex-1">{opt || `All ${title.toLowerCase()}`}</span>
               {counts && <span className="text-xs text-muted">{opt ? counts[opt] || 0 : counts._all}</span>}
             </button>
@@ -86,7 +86,7 @@ export default function Marketplace() {
       <PageHeader title="Skill Marketplace" crumbs={['Marketplace']}
         subtitle="Browse what fellow students can teach. Every swap is time-for-time — always free.">
         <form className="relative w-full sm:w-80" onSubmit={(e) => e.preventDefault()} role="search">
-          <Search size={16} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+          <Search size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
           <input className="input rounded-full! pl-10" placeholder="Search skills or students…" value={q}
             onChange={(e) => setParam('q', e.target.value)} aria-label="Search skills or students" maxLength={60} />
         </form>
@@ -95,14 +95,14 @@ export default function Marketplace() {
       <div className="container-page grid gap-8 py-8 lg:grid-cols-[240px_1fr]">
         <aside className="hidden lg:block">
           <div className="card sticky top-24 p-5">
-            <h2 className="mb-4 flex items-center gap-2 font-heading text-base"><Filter size={16} /> Filters</h2>
+            <h2 className="mb-4 flex items-center gap-2 font-heading text-base"><Filter size={18} /> Filters</h2>
             {sidebar}
           </div>
         </aside>
 
         <div className="min-w-0">
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <button className="btn-secondary btn-sm lg:hidden" onClick={() => setFiltersOpen(true)}><Filter size={14} /> Filters</button>
+            <button className="btn-secondary btn-sm lg:hidden" onClick={() => setFiltersOpen(true)}><Filter size={18} /> Filters</button>
             <span className="text-sm text-muted">{students ? `${results.length} skill${results.length === 1 ? '' : 's'} found` : 'Loading skills…'}</span>
             {activeFilters.map(([key, label]) => (
               <button key={key} onClick={() => setParam(key, '')} className="pill bg-primary-soft py-1 text-primary hover:bg-primary/15">
@@ -116,7 +116,7 @@ export default function Marketplace() {
           {!students && !error ? <SkeletonGrid count={6} />
             : results.length === 0 ? (
               <Empty icon={SearchX} title="No skills match your filters"
-                action={<button className="btn-primary btn-sm" onClick={() => setParams({}, { replace: true })}><RotateCcw size={14} /> Reset filters</button>}>
+                action={<button className="btn-primary btn-sm" onClick={() => setParams({}, { replace: true })}><RotateCcw size={18} /> Reset filters</button>}>
                 Try a different search or category — or ask SkillBot who can teach you.
               </Empty>
             ) : (
@@ -139,7 +139,7 @@ export default function Marketplace() {
         <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm lg:hidden" onClick={() => setFiltersOpen(false)}>
           <div className="absolute inset-y-0 left-0 w-80 max-w-[85vw] animate-fade-up overflow-y-auto bg-white p-5" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 font-heading text-base"><Filter size={16} /> Filters</h2>
+              <h2 className="flex items-center gap-2 font-heading text-base"><Filter size={18} /> Filters</h2>
               <button onClick={() => setFiltersOpen(false)} className="rounded-full p-1.5 hover:bg-page" aria-label="Close filters"><X size={18} /></button>
             </div>
             {sidebar}

@@ -39,7 +39,7 @@ export function ToastProvider({ children }) {
               className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-lift">
               <Icon size={20} className={`mt-0.5 shrink-0 ${cls}`} />
               <p className="flex-1 text-sm text-ink">{t.message}</p>
-              <button onClick={() => dismiss(t.id)} className="text-muted hover:text-ink" aria-label="Dismiss"><X size={16} /></button>
+              <button onClick={() => dismiss(t.id)} className="text-muted hover:text-ink" aria-label="Dismiss"><X size={18} /></button>
             </div>
           );
         })}

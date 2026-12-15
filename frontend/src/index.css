@@ -4,20 +4,23 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", "Inter", ui-sans-serif, sans-serif;
 
-  --color-primary: #5b4cf5;
-  --color-primary-dark: #4338ca;
-  --color-primary-soft: #efedff;
-  --color-orchid: #c026d3;
-  --color-accent: #ec4899;
+  /* Skillvantage palette */
+  --color-primary: #0056d2;
+  --color-primary-dark: #003e9c;
+  --color-tint: #e8f0ff;
+  --color-primary-soft: #e8f0ff; /* alias of tint */
+  --color-accent: #ff7a59;
+  --color-accent-ink: #c2410c; /* readable accent for small text on white */
   --color-success: #10b981;
   --color-warning: #f59e0b;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #eef0f5;
-  --color-page: #fafafc;
+  --color-ink: #0b1b3f;
+  --color-muted: #5b6478;
+  --color-line: #e6e9f0;
+  --color-page: #f8fafc;
 
-  --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.06);
-  --shadow-lift: 0 16px 40px rgba(15, 23, 42, 0.1);
+  --shadow-soft: 0 8px 30px rgba(11, 27, 63, 0.06);
+  --shadow-lift: 0 16px 40px rgba(11, 27, 63, 0.1);
+  --shadow-primary: 0 6px 18px rgba(0, 86, 210, 0.22);
 
   --animate-fade-up: fade-up 0.5s ease-out both;
   --animate-swap: swap 2.4s ease-in-out infinite;
@@ -34,13 +37,17 @@
 
 @utility container-page { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
 @utility font-heading { @apply font-display font-semibold tracking-tight text-ink; }
-@utility text-gradient { @apply bg-gradient-to-r from-primary to-orchid bg-clip-text text-transparent; }
-@utility bg-brand { @apply bg-gradient-to-r from-primary to-orchid; }
+/* Brand fills are solid primary; the gradient is reserved for the hero and the chat launcher. */
+@utility text-gradient { @apply text-primary; }
+@utility bg-brand { @apply bg-primary; }
+@utility bg-brand-gradient { @apply bg-gradient-to-br from-primary to-primary-dark; }
+@utility accent-underline { @apply underline decoration-accent decoration-[5px] underline-offset-[10px]; }
+@utility icon-tile { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint text-primary; }
 
 @utility btn {
   @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition duration-200 focus-visible:ring-4 focus-visible:ring-primary/25 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
 }
-@utility btn-primary { @apply btn bg-brand text-white shadow-[0_6px_20px_rgba(91,76,245,0.3)] hover:shadow-[0_10px_28px_rgba(91,76,245,0.4)] hover:brightness-110; }
+@utility btn-primary { @apply btn bg-primary text-white shadow-primary hover:bg-primary-dark; }
 @utility btn-outline { @apply btn border border-primary/30 bg-white text-primary hover:border-primary hover:bg-primary-soft; }
 @utility btn-secondary { @apply btn border border-line bg-white text-ink hover:border-slate-300 hover:bg-slate-50; }
 @utility btn-ghost { @apply btn text-muted hover:bg-slate-100 hover:text-ink; }
@@ -76,6 +83,9 @@
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* lucide-react: one stroke weight everywhere */
+svg.lucide { stroke-width: 1.75; }
 
 html { scroll-behavior: smooth; }
 body { @apply bg-page font-sans text-ink antialiased; overflow-x: hidden; }

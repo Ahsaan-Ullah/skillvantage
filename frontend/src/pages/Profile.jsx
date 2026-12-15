@@ -8,7 +8,7 @@ import { validateProfile, validateSkill } from '../validate';
 import { useToast } from '../components/Toast';
 import { AIBadge, Avatar, Empty, ErrorBox, PageHeader, SkillBadge } from '../components/ui';
 
-function SkillEditor({ title, hint, icon: Icon, accent, skills, withLevel, onChange, saving }) {
+function SkillEditor({ title, hint, icon: Icon, skills, withLevel, onChange, saving }) {
   const blank = { name: '', category: '', level: withLevel ? 'Intermediate' : undefined };
   const [draft, setDraft] = useState(blank);
   const [error, setError] = useState(null);
@@ -28,7 +28,7 @@ function SkillEditor({ title, hint, icon: Icon, accent, skills, withLevel, onCha
   return (
     <section className="card space-y-4 p-6">
       <div className="flex items-start gap-3">
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accent}`}><Icon size={19} /></span>
+        <span className="icon-tile"><Icon size={20} /></span>
         <div className="flex-1">
           <h2 className="font-heading text-base">{title} <span className="text-sm font-normal text-muted">({skills.length})</span></h2>
           <p className="text-xs text-muted">{hint}</p>
@@ -52,7 +52,7 @@ function SkillEditor({ title, hint, icon: Icon, accent, skills, withLevel, onCha
             {LEVELS.map((l) => <option key={l}>{l}</option>)}
           </select>
         )}
-        <button type="button" className="btn-primary btn-sm" onClick={add} disabled={saving}><Plus size={14} /> Add</button>
+        <button type="button" className="btn-primary btn-sm" onClick={add} disabled={saving}><Plus size={18} /> Add</button>
       </div>
       {error && <p className="field-error">{error}</p>}
     </section>
@@ -106,7 +106,7 @@ function AISkillHelper({ user, onAdd }) {
               <button key={s.name} type="button" disabled={added} onClick={() => onAdd(kind, [s])}
                 className="rounded-full border border-dashed border-primary/40 transition hover:border-solid hover:bg-white disabled:border-solid disabled:border-emerald-300 disabled:opacity-60"
                 title={added ? 'Added' : 'Click to add'}>
-                <span className="flex items-center gap-1 pr-2.5"><SkillBadge skill={s} /><span className="text-primary">{added ? <Check size={13} strokeWidth={3} /> : <Plus size={13} strokeWidth={3} />}</span></span>
+                <span className="flex items-center gap-1 pr-2.5"><SkillBadge skill={s} /><span className="text-primary">{added ? <Check size={18} /> : <Plus size={18} />}</span></span>
               </button>
             );
           })}
@@ -116,8 +116,8 @@ function AISkillHelper({ user, onAdd }) {
   };
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary-soft via-white to-fuchsia-50 p-6 shadow-soft">
-      <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-orchid/15 blur-2xl" />
+    <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-tint via-white to-white p-6 shadow-soft">
+      <div className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-accent/15 blur-2xl" />
       <div className="relative space-y-4">
         <div className="flex items-center gap-2">
           <Sparkles size={18} className="text-primary" />
@@ -128,7 +128,7 @@ function AISkillHelper({ user, onAdd }) {
           placeholder="e.g. I'm a CS student, I build websites in React and love photography. I want to learn video editing… (English or Roman Urdu)" />
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className="btn-primary" onClick={suggest} disabled={loading}>
-            <Sparkles size={15} className={loading ? 'animate-spin' : ''} /> {loading ? 'Thinking…' : 'Suggest skills with AI'}
+            <Sparkles size={18} className={loading ? 'animate-spin' : ''} /> {loading ? 'Thinking…' : 'Suggest skills with AI'}
           </button>
           <span className="text-xs text-muted">{about.length}/1000</span>
         </div>
@@ -201,8 +201,8 @@ export default function Profile() {
               <h2 className="mt-3 font-heading text-xl">{user.name}</h2>
               <p className="text-sm text-muted">{user.email}</p>
               <div className="mt-3 space-y-1.5 text-sm text-ink/80">
-                {user.university && <div className="flex items-center gap-2"><Building2 size={15} className="text-muted" /> {user.university}</div>}
-                {user.department && <div className="flex items-center gap-2"><GraduationCap size={15} className="text-muted" /> {user.department}</div>}
+                {user.university && <div className="flex items-center gap-2"><Building2 size={18} className="text-muted" /> {user.university}</div>}
+                {user.department && <div className="flex items-center gap-2"><GraduationCap size={18} className="text-muted" /> {user.department}</div>}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 text-center">
                 <div className="rounded-xl bg-emerald-50 p-3"><div className="font-display text-xl font-bold text-success">{user.offeredSkills.length}</div><div className="text-xs text-muted">Can teach</div></div>
@@ -227,10 +227,10 @@ export default function Profile() {
           <AISkillHelper user={user} onAdd={(kind, skills) =>
             save({ [kind]: [...user[kind], ...skills.filter((s) => !has(user[kind], s))] }, `Added ${skills.length} skill${skills.length === 1 ? '' : 's'}`)} />
           <SkillEditor title="Skills I can teach" hint="These appear in the marketplace. Include your level." withLevel saving={saving}
-            icon={GraduationCap} accent="bg-emerald-50 text-success"
+            icon={GraduationCap}
             skills={user.offeredSkills} onChange={(offeredSkills) => save({ offeredSkills }, 'Teaching skills updated')} />
           <SkillEditor title="Skills I want to learn" hint="Used to find students who can teach you." saving={saving}
-            icon={BookOpen} accent="bg-primary-soft text-primary"
+            icon={BookOpen}
             skills={user.desiredSkills} onChange={(desiredSkills) => save({ desiredSkills }, 'Learning goals updated')} />
           {user.offeredSkills.length === 0 && user.desiredSkills.length === 0 && (
             <Empty icon={Target} title="Let's get you matched" action={<Link to="/onboarding" className="btn-primary btn-sm">Use the 3-step setup</Link>}>

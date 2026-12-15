@@ -4,8 +4,9 @@ import { CATEGORIES } from '../constants';
 import { levelScore, norm } from '../lib/skills';
 import { AIBadge } from './ui';
 
-const PRIMARY = '#5B4CF5';
-const ORCHID = '#C026D3';
+const PRIMARY = '#0056D2';
+const PRIMARY_DARK = '#003E9C';
+const ACCENT = '#FF7A59';
 
 /**
  * Radar of the user's teach-vs-learn profile across categories, plus a bar chart of
@@ -53,17 +54,17 @@ export default function SkillGraph({ user, students }) {
       <div className="h-56 sm:h-64">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={radar} outerRadius="72%">
-            <PolarGrid stroke="#EEF0F5" />
-            <PolarAngleAxis dataKey="category" tick={{ fontSize: 10, fill: '#64748B' }} />
+            <PolarGrid stroke="#E6E9F0" />
+            <PolarAngleAxis dataKey="category" tick={{ fontSize: 10, fill: '#5B6478' }} />
             <Radar name={legend[0]} dataKey="a" stroke={PRIMARY} fill={PRIMARY} fillOpacity={0.35} />
-            <Radar name={legend[1]} dataKey="b" stroke={ORCHID} fill={ORCHID} fillOpacity={0.2} />
+            <Radar name={legend[1]} dataKey="b" stroke={ACCENT} fill={ACCENT} fillOpacity={0.2} />
             <Legend iconType="circle" wrapperStyle={{ fontSize: 11 }} />
-            <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #EEF0F5', fontSize: 12 }} />
+            <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E6E9F0', fontSize: 12 }} />
           </RadarChart>
         </ResponsiveContainer>
       </div>
       <div className="mt-2 rounded-xl bg-page p-3">
-        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink"><TrendingUp size={14} className="text-success" /> {barTitle}</div>
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink"><TrendingUp size={18} className="text-success" /> {barTitle}</div>
         {bars.length === 0 ? (
           <p className="py-4 text-center text-xs text-muted">Add skills to your profile to see demand.</p>
         ) : (
@@ -73,12 +74,12 @@ export default function SkillGraph({ user, students }) {
                 <defs>
                   <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor={PRIMARY} />
-                    <stop offset="100%" stopColor={ORCHID} />
+                    <stop offset="100%" stopColor={PRIMARY_DARK} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#64748B' }} interval={0} tickFormatter={(v) => (v.length > 12 ? `${v.slice(0, 11)}…` : v)} axisLine={false} tickLine={false} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 9, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <Tooltip cursor={{ fill: '#EFEDFF' }} contentStyle={{ borderRadius: 12, border: '1px solid #EEF0F5', fontSize: 12 }} formatter={(v) => [v, 'students']} />
+                <XAxis dataKey="name" tick={{ fontSize: 9, fill: '#5B6478' }} interval={0} tickFormatter={(v) => (v.length > 12 ? `${v.slice(0, 11)}…` : v)} axisLine={false} tickLine={false} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 9, fill: '#5B6478' }} axisLine={false} tickLine={false} />
+                <Tooltip cursor={{ fill: '#E8F0FF' }} contentStyle={{ borderRadius: 12, border: '1px solid #E6E9F0', fontSize: 12 }} formatter={(v) => [v, 'students']} />
                 <Bar dataKey="value" fill="url(#barGrad)" radius={[6, 6, 0, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>
