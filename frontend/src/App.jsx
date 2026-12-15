@@ -1,15 +1,18 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth';
 import { AnnouncementBar, BottomNav, Footer, Navbar } from './components/Layout';
 import { SkeletonGrid } from './components/ui';
-import SkillBot from './components/SkillBot';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Profile from './pages/Profile';
 import Marketplace from './pages/Marketplace';
 import Matches from './pages/Matches';
 import Dashboard from './pages/Dashboard';
+import Onboarding from './pages/Onboarding';
+
+// Chat (and its markdown renderer) loads after the page, keeping the first load light.
+const SkillBot = lazy(() => import('./components/SkillBot'));
 
 function RequireAuth({ children }) {
   const { user, loading } = useAuth();
@@ -41,12 +44,13 @@ export default function App() {
           <Route path="/matches" element={<RequireAuth><Matches /></RequireAuth>} />
           <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
           <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
+          <Route path="/onboarding" element={<RequireAuth><Onboarding /></RequireAuth>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
       <BottomNav />
-      {user && <SkillBot key={user.id} />}
+      {user && <Suspense fallback={null}><SkillBot key={user.id} /></Suspense>}
     </div>
   );
 }

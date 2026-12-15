@@ -210,4 +210,37 @@ JSON: {"offeredSkills":[{"name":string,"category":string,"level":string}],"desir
   }
 });
 
+// ---------- 4. AI request message ----------
+
+// POST /api/ai/message  { fromId, toId, offeredSkill, requestedSkill }  → { message, ai }
+router.post('/message', async (req, res) => {
+  const from = findStudent(str(req.body?.fromId));
+  const to = findStudent(str(req.body?.toId));
+  if (from.id === to.id) throw new ValidationError(['cannot write a message to yourself']);
+  const offered = from.offeredSkills.find((s) => normSkill(s.name) === normSkill(str(req.body?.offeredSkill)));
+  const requested = to.offeredSkills.find((s) => normSkill(s.name) === normSkill(str(req.body?.requestedSkill)));
+  const errors = [];
+  if (!offered) errors.push(`${from.name} does not offer "${str(req.body?.offeredSkill)}"`);
+  if (!requested) errors.push(`${to.name} does not offer "${str(req.body?.requestedSkill)}"`);
+  if (errors.length) throw new ValidationError(errors);
+
+  const toFirst = to.name.split(' ')[0];
+  const fallback = `Hi ${toFirst}! I'd love to swap skills with you: I can teach you ${offered.name} (${offered.level}) and would really like to learn ${requested.name} from you. Would a one-hour session each week work for you?`;
+  try {
+    const raw = await chatJSON([
+      { role: 'system', content: 'You write short, warm, natural messages between Pakistani university students proposing a free skill swap. Respond ONLY with JSON. No emojis, no money.' },
+      { role: 'user', content: `Write the request message from ${from.name} (${from.department || 'student'}, ${from.university || ''}) to ${toFirst} (${to.department || 'student'}, ${to.university || ''}).
+${from.name.split(' ')[0]} teaches "${offered.name}" (level ${offered.level}) and wants to learn "${requested.name}".
+2-3 sentences, under 60 words, friendly, propose a weekly session. A light "Salam" greeting is fine. Do not sign off with a name.
+JSON: {"message": string}` },
+    ], { maxTokens: 300 });
+    const message = str(raw.message).slice(0, 500);
+    if (!message) throw new Error('empty message');
+    res.json({ message, ai: true });
+  } catch (err) {
+    console.warn('Message fallback:', err.message);
+    res.json({ message: fallback, ai: false });
+  }
+});
+
 export default router;

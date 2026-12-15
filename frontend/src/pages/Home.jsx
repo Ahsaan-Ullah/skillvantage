@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Brain, CheckCircle2, Quote, Sparkles, Target, Trophy, UserPlus, Users, Wand2 } from 'lucide-react';
-import { api } from '../api';
+import { ArrowLeftRight, ArrowRight, BookOpen, Brain, CheckCircle2, Quote, Send, Sparkles, Target, Trophy, UserPlus, Users, Wand2 } from 'lucide-react';
+import { api, EXCHANGES_CHANGED } from '../api';
 import { useAuth } from '../auth';
 import { CATEGORIES, CATEGORY_ICONS } from '../constants';
 import { firstName, offerings, skillSummary, topMutualPair } from '../lib/skills';
@@ -19,6 +19,12 @@ function useHomeData(user) {
   const toast = useToast();
   const [data, setData] = useState({ students: null, exchanges: null, matches: null });
   const [error, setError] = useState(null);
+  // Keep exchange-driven sections (banner, stories, stats) fresh after any swap action.
+  useEffect(() => {
+    const reload = () => api.exchanges().then((exchanges) => setData((d) => ({ ...d, exchanges }))).catch(() => {});
+    window.addEventListener(EXCHANGES_CHANGED, reload);
+    return () => window.removeEventListener(EXCHANGES_CHANGED, reload);
+  }, []);
   useEffect(() => {
     let alive = true;
     Promise.all([api.students(), api.exchanges(), user ? api.matches(user.id) : Promise.resolve([])])
@@ -27,6 +33,65 @@ function useHomeData(user) {
     return () => { alive = false; };
   }, [user, toast]);
   return { ...data, error };
+}
+
+// ---------- Best match banner (logged in) ----------
+
+function BestMatchBanner({ user, matches, exchanges, onRequest }) {
+  if (!user) return null;
+  if (matches === null) return <div className="container-page pt-6"><Skeleton className="h-20 rounded-2xl!" /></div>;
+  const best = matches[0];
+  if (!best) {
+    return (
+      <div className="container-page pt-6">
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary-soft to-fuchsia-50 p-4 sm:p-5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-soft"><Target size={20} /></span>
+          <div className="min-w-0 flex-1">
+            <div className="font-heading text-base">No matches yet, {firstName(user)}</div>
+            <p className="text-sm text-muted">Add one skill you teach and one you want to learn. It takes under a minute.</p>
+          </div>
+          <Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={14} /></Link>
+        </div>
+      </div>
+    );
+  }
+  const mutual = best.matchType === 'mutual';
+  const open = exchanges?.find((e) => ['pending', 'accepted'].includes(e.status)
+    && [e.fromId, e.toId].includes(user.id) && [e.fromId, e.toId].includes(best.student.id));
+  return (
+    <div className="container-page animate-fade-up pt-6">
+      <div className="relative overflow-hidden rounded-2xl bg-brand p-4 text-white shadow-[0_12px_32px_rgba(91,76,245,0.3)] sm:p-5">
+        <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative flex flex-wrap items-center gap-4">
+          <div className="flex shrink-0 items-center">
+            <Avatar student={user} size="md" ring className="bg-white" />
+            <span className="z-10 -mx-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-primary"><ArrowLeftRight size={14} className="animate-swap" /></span>
+            <Avatar student={best.student} size="md" ring className="bg-white" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-white/80 uppercase">
+              Your best match <span className="rounded-full bg-white/20 px-2 py-0.5 normal-case">{best.score}% {mutual ? 'mutual' : 'one-way'}</span>
+            </div>
+            <div className="mt-0.5 font-heading text-lg text-white">{best.student.name}</div>
+            <p className="text-sm text-white/85">
+              {best.youTeach[0] && <>You teach <b>{best.youTeach[0].name}</b></>}
+              {best.youTeach[0] && best.youLearn[0] && ' · '}
+              {best.youLearn[0] && <>you learn <b>{best.youLearn[0].name}</b></>}
+            </p>
+          </div>
+          {open ? (
+            <Link to="/dashboard" className="btn w-full bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/25 sm:w-auto">
+              <CheckCircle2 size={15} /> {open.status === 'pending' ? (open.fromId === user.id ? 'Request sent' : 'Respond to request') : 'Swap in progress'} <ArrowRight size={14} />
+            </Link>
+          ) : (
+            <button className="btn w-full bg-white text-primary shadow-soft hover:bg-primary-soft sm:w-auto" onClick={() => onRequest(best)}>
+              <Send size={15} /> Request swap
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // ---------- Hero ----------
@@ -190,8 +255,8 @@ function MatchesSection({ user, matches, pair, onPropose }) {
         {loading ? <SkeletonGrid count={3} />
           : user ? (
             matches.length === 0 ? (
-              <Empty icon={Users} title="No matches yet" action={<Link to="/profile" className="btn-primary btn-sm">Add skills</Link>}>
-                Add skills you can teach and want to learn — we&apos;ll find your swap partners instantly.
+              <Empty icon={Users} title="No matches yet" action={<Link to="/onboarding" className="btn-primary btn-sm">Set up my skills <ArrowRight size={14} /></Link>}>
+                Next step: add one skill you can teach and one you want to learn. Your swap partners appear instantly.
               </Empty>
             ) : (
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -351,6 +416,7 @@ export default function Home() {
 
   return (
     <>
+      <BestMatchBanner user={user} matches={matches} exchanges={exchanges} onRequest={onPropose} />
       <Hero user={user} students={students} pair={pair} skillsCount={skillsCount} completedCount={completedCount} />
       {error && <div className="container-page"><ErrorBox error={error} /></div>}
       <SkillsSection students={students} user={user} onRequest={onRequestSkill} />

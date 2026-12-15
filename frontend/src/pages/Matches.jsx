@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Sparkles, Users } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useToast } from '../components/Toast';
@@ -47,10 +47,23 @@ export default function Matches() {
         <ErrorBox error={error} />
         {!matches && !error ? <SkeletonGrid count={4} className="grid gap-5 md:grid-cols-2" />
           : shown.length === 0 ? (
-            <Empty icon={Users} title={matches?.length ? `No ${tab} matches` : 'No matches yet'}
-              action={<Link to="/profile" className="btn-primary btn-sm">Update my skills</Link>}>
-              Add more skills you can teach and want to learn — new matches appear instantly.
-            </Empty>
+            matches?.length ? (
+              <Empty icon={Users} title={`No ${tab} matches yet`}
+                action={<button className="btn-primary btn-sm" onClick={() => setTab('all')}>Show all {matches.length} matches</button>}>
+                {tab === 'mutual'
+                  ? 'Mutual means you both want what the other teaches. Add more skills you want to learn to unlock mutual matches.'
+                  : 'All your matches are mutual, which is the best kind.'}
+              </Empty>
+            ) : (
+              <Empty icon={Users} title="No matches yet"
+                action={<Link to={user.offeredSkills.length && user.desiredSkills.length ? '/marketplace' : '/onboarding'} className="btn-primary btn-sm">
+                  {user.offeredSkills.length && user.desiredSkills.length ? 'Browse all skills' : 'Set up my skills'} <ArrowRight size={14} />
+                </Link>}>
+                {user.offeredSkills.length && user.desiredSkills.length
+                  ? 'Nobody teaches what you want yet. Browse the marketplace and add a popular skill to your learning list.'
+                  : 'Next step: add one skill you can teach and one you want to learn. Matches appear instantly.'}
+              </Empty>
+            )
           ) : (
             <div className="grid gap-5 md:grid-cols-2">
               {shown.map((m, i) => (

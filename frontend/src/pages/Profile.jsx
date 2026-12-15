@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { BookOpen, Building2, Check, GraduationCap, Plus, Sparkles, Target } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -232,8 +233,8 @@ export default function Profile() {
             icon={BookOpen} accent="bg-primary-soft text-primary"
             skills={user.desiredSkills} onChange={(desiredSkills) => save({ desiredSkills }, 'Learning goals updated')} />
           {user.offeredSkills.length === 0 && user.desiredSkills.length === 0 && (
-            <Empty icon={Target} title="Let's get you matched">
-              Add one skill you can teach and one you want to learn — matches appear instantly.
+            <Empty icon={Target} title="Let's get you matched" action={<Link to="/onboarding" className="btn-primary btn-sm">Use the 3-step setup</Link>}>
+              Add one skill you can teach and one you want to learn. The quick setup takes under a minute.
             </Empty>
           )}
         </div>

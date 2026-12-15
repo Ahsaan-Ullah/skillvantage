@@ -32,6 +32,10 @@ r = await j('/ai/chat', { method: 'POST', body: { userId: ay.id, message: 'Mujhe
 ok(r.s === 200 && r.d.suggestedStudentIds.includes(ha.id), `SkillBot (Roman Urdu) suggests Hamza [ai=${r.d.ai}]: ${r.d.reply.slice(0, 80)}…`);
 r = await j('/ai/suggest-skills', { method: 'POST', body: { userId: ay.id, about: 'I design logos and posters, and want to learn coding and video editing' } });
 ok(r.s === 200 && Array.isArray(r.d.offeredSkills), `AI skill suggestions [ai=${r.d.ai}]: ${r.d.desiredSkills.map(s => s.name).join(', ')}`);
+r = await j('/ai/message', { method: 'POST', body: { fromId: ay.id, toId: ha.id, offeredSkill: 'Graphic Designing', requestedSkill: 'Python Programming' } });
+ok(r.s === 200 && r.d.message.length > 20 && !/\p{Extended_Pictographic}/u.test(r.d.message), `AI request message [ai=${r.d.ai}]: ${r.d.message.slice(0, 70)}…`);
+r = await j('/ai/message', { method: 'POST', body: { fromId: ay.id, toId: ha.id, offeredSkill: 'Cooking', requestedSkill: 'Python Programming' } });
+ok(r.s === 400, 'AI message rejects a skill the sender does not offer');
 ok((await j('/exchanges/dashboard/' + ay.id)).d.counts.accepted === 1, 'Ayesha dashboard: 1 accepted');
 r = await j(`/exchanges/${ex.id}/status`, { method: 'PATCH', body: { status: 'completed', actorId: ay.id } });
 ok(r.s === 200 && r.d.status === 'completed', 'Ayesha marks completed');

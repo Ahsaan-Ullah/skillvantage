@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, CheckCircle2, Search, UserX } from 'lucide-react';
+import { ArrowLeftRight, CheckCircle2, Search, UserX, Zap } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { validateSignup } from '../validate';
@@ -23,6 +23,8 @@ export default function Login() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
+  // Set while we navigate ourselves after login/sign-up, so the "already logged in" redirect doesn't race us.
+  const [redirecting, setRedirecting] = useState(false);
 
   useEffect(() => {
     api.students().then(setStudents).catch((err) => { setLoadError(err); toast.error(err); });
@@ -33,9 +35,10 @@ export default function Login() {
     return (students || []).filter((s) => !f || s.name.toLowerCase().includes(f) || (s.university || '').toLowerCase().includes(f));
   }, [students, filter]);
 
-  if (user) return <Navigate to={from} replace />;
+  if (user && !redirecting) return <Navigate to={from} replace />;
 
   function pick(s) {
+    setRedirecting(true);
     login(s);
     toast.success(`Welcome back, ${s.name.split(' ')[0]}!`);
     navigate(from, { replace: true });
@@ -50,9 +53,10 @@ export default function Login() {
     setError(null);
     try {
       const student = await api.createStudent(form);
+      setRedirecting(true);
       login(student);
-      toast.success('Account created! Add your skills to get matched.');
-      navigate('/profile', { replace: true });
+      toast.success('Account created. Three quick steps and you are matched.');
+      navigate('/onboarding', { replace: true });
     } catch (err) {
       setError(err);
       toast.error(err);
@@ -60,6 +64,9 @@ export default function Login() {
       setSaving(false);
     }
   }
+
+  // One-tap demo accounts for the paper's Ayesha <-> Hamza scenario.
+  const demo = ['Ayesha', 'Hamza'].map((first) => students?.find((s) => s.name.split(' ')[0] === first)).filter(Boolean);
 
   const setMode = (m) => setParams(m === 'signup' ? { mode: 'signup' } : {}, { replace: true });
 
@@ -91,8 +98,24 @@ export default function Login() {
           {mode === 'login' ? (
             <>
               <h2 className="font-heading text-2xl">Welcome back</h2>
-              <p className="mt-1 text-sm text-muted">Pick your student profile to continue.</p>
-              <div className="relative mt-5">
+              <p className="mt-1 text-sm text-muted">Try the demo in one tap, or pick your profile below.</p>
+              <div className="mt-5 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary-soft to-fuchsia-50 p-4">
+                <div className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary"><Zap size={13} /> Quick demo login</div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {!students && !loadError ? [0, 1].map((i) => <Skeleton key={i} className="h-12 rounded-full!" />)
+                    : demo.map((s) => (
+                      <button key={s.id} onClick={() => pick(s)} className="btn-primary justify-start py-2! pl-2!">
+                        <Avatar student={s} size="sm" className="bg-white" />
+                        <span className="flex-1 text-left">Continue as {s.name.split(' ')[0]}</span>
+                      </button>
+                    ))}
+                </div>
+                {demo.length === 2 && (
+                  <p className="mt-2 text-xs text-muted">{demo[0].name.split(' ')[0]} teaches {demo[0].offeredSkills[0]?.name} and wants {demo[0].desiredSkills[0]?.name}. {demo[1].name.split(' ')[0]} is the exact opposite: a 100% match.</p>
+                )}
+              </div>
+              <div className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">All students</div>
+              <div className="relative mt-2">
                 <Search size={16} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
                 <input className="input pl-10" placeholder="Search by name or university…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter students" />
               </div>

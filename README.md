@@ -26,6 +26,15 @@ Premium ed-tech look: Poppins headings + Inter body, indigo-violet → orchid gr
 
 Routes: `/` home (public), `/marketplace` (public, filters via `?q=&category=&level=`), `/login` (`?mode=signup`), and `/matches`, `/dashboard`, `/profile` (log-in required).
 
+## Ease of use
+
+- **3-step onboarding** after sign-up (`/onboarding`): about you → "I can teach" → "I want to learn", with popular-skill chips and type-ahead; ends on your matches.
+- **Quick demo login**: "Continue as Ayesha" / "Continue as Hamza" on the login page.
+- **One-click swap**: "Request swap" pre-fills the skills that match; message optional with **AI write message** (`POST /api/ai/message`); confirm in a small modal.
+- **Inline actions**: Accept / Reject on incoming cards and in the navbar **bell** (red badge = pending requests, refreshes live).
+- **Status stepper** on every exchange card (Requested → Accepted → In progress → Completed) with the next action highlighted.
+- **Best-match banner** on the home page after login, **instant global search** (skills + students) in the navbar, and empty states that always offer the next step.
+
 ## Features
 
 1. **Login / sign up** — pick one of the 12 seeded students or sign up with name + email. Current user lives in `localStorage`. Profile page edits info and offered (with level) / desired skills.

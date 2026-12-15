@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
-  ArrowLeftRight, ArrowRight, ChevronDown, Home, LayoutGrid, LogOut, Menu, Search, Store, User, Users, X,
+  ArrowLeftRight, ArrowRight, ChevronDown, Home, LayoutGrid, LogOut, Menu, Store, User, Users, X,
 } from 'lucide-react';
 import { useAuth } from '../auth';
 import { CATEGORIES, CATEGORY_ICONS } from '../constants';
 import { Avatar } from './ui';
+import GlobalSearch from './GlobalSearch';
+import NotificationBell from './NotificationBell';
 
 export function Logo({ light = false }) {
   return (
@@ -68,19 +70,6 @@ function ExploreMenu() {
   );
 }
 
-function SearchBar({ className = '', onDone }) {
-  const navigate = useNavigate();
-  const [q, setQ] = useState('');
-  return (
-    <form role="search" className={`relative ${className}`}
-      onSubmit={(e) => { e.preventDefault(); navigate(`/marketplace${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`); onDone?.(); }}>
-      <Search size={16} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="What do you want to learn?" aria-label="Search skills"
-        className="w-full rounded-full border border-line bg-page py-2.5 pr-4 pl-10 text-sm transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 focus:outline-none" />
-    </form>
-  );
-}
-
 const NAV_LINKS = [
   { to: '/marketplace', label: 'Marketplace' },
   { to: '/matches', label: 'Matches' },
@@ -128,12 +117,12 @@ export function Navbar() {
       <div className="container-page flex h-16 items-center gap-4">
         <Logo />
         <div className="hidden lg:block"><ExploreMenu /></div>
-        <SearchBar className="hidden flex-1 md:block lg:max-w-sm" />
+        <GlobalSearch className="hidden flex-1 md:block lg:max-w-sm" />
         <nav className="ml-auto hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((l) => <NavLink key={l.to} to={l.to} className={link}>{l.label}</NavLink>)}
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-2">
-          {user ? <UserMenu /> : (
+          {user ? <><NotificationBell /><UserMenu /></> : (
             <>
               <Link to="/login" className="btn-outline btn-sm hidden sm:inline-flex">Login</Link>
               <Link to="/login?mode=signup" className="btn-primary btn-sm">Sign up</Link>
@@ -148,7 +137,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="animate-fade-up border-t border-line bg-white lg:hidden" onClick={(e) => e.target.closest('a') && close()}>
           <div className="container-page space-y-4 py-4">
-            <SearchBar onDone={close} />
+            <GlobalSearch onDone={close} />
             <nav className="grid gap-1">
               {NAV_LINKS.map((l) => <NavLink key={l.to} to={l.to} className={link}>{l.label}</NavLink>)}
               {user && <NavLink to="/profile" className={link}>Profile</NavLink>}
