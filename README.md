@@ -4,7 +4,7 @@
 
 **[Watch the demo video (MP4, 27 MB)](https://github.com/Ahsaan-Ullah/skillvantage/blob/main/demo/skillvantage-demo.mp4)**: the file is in this repo at [`demo/skillvantage-demo.mp4`](demo/skillvantage-demo.mp4).
 
-Backup link: [Google Drive](https://drive.google.com/file/d/1BV3Dj9zjri_NBYiBLEZgrGFKtRz07Kjn/view?usp=sharing)
+Smaller web version (9 MB, 720p): [`demo/skillvantage-demo-web.mp4`](demo/skillvantage-demo-web.mp4) · Backup link: [Google Drive](https://drive.google.com/file/d/1BV3Dj9zjri_NBYiBLEZgrGFKtRz07Kjn/view?usp=sharing)
 
 **Skillvantage is a free, non-monetary marketplace where university students trade skills time-for-time: you teach what you know and learn what you don't, matched automatically and guided by AI.**
 
@@ -69,6 +69,12 @@ All AI calls run **on the backend only**: the API key never reaches the browser.
 ## Setup
 
 Requires Node.js 20+.
+
+### One-click start (Windows)
+
+Double-click **`onefile.bat`** in the project root. It checks Node.js, installs dependencies on first run, creates `backend/.env` from the example if missing, starts the backend (port 5000) and frontend (port 5173) in their own windows, waits until both respond and opens http://localhost:5173. Run `onefile.bat reset` to also restore the fresh demo data. Close the two server windows to stop.
+
+### Manual setup
 
 **Backend** (http://localhost:5000)
 
