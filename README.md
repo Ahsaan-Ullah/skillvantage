@@ -2,6 +2,10 @@
 
 ## Demo Video
 
+
+https://github.com/user-attachments/assets/e25e3022-46f0-4692-9f91-1e3d6e3ace21
+
+
 **[Watch the demo video (MP4, 27 MB)](https://github.com/Ahsaan-Ullah/skillvantage/blob/main/demo/skillvantage-demo.mp4)**: the file is in this repo at [`demo/skillvantage-demo.mp4`](demo/skillvantage-demo.mp4).
 
 Smaller web version (9 MB, 720p): [`demo/skillvantage-demo-web.mp4`](demo/skillvantage-demo-web.mp4) · Backup link: [Google Drive](https://drive.google.com/file/d/1BV3Dj9zjri_NBYiBLEZgrGFKtRz07Kjn/view?usp=sharing)
