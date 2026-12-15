@@ -1,20 +1,33 @@
+import { Briefcase, Clapperboard, Code2, Languages, Megaphone, Music, Palette, PenLine } from 'lucide-react';
+
 export const CATEGORIES = ['Programming', 'Design', 'Video', 'Marketing', 'Writing', 'Languages', 'Music', 'Business'];
 export const LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
 
+export const CATEGORY_ICONS = {
+  Programming: Code2,
+  Design: Palette,
+  Video: Clapperboard,
+  Marketing: Megaphone,
+  Writing: PenLine,
+  Languages: Languages,
+  Music: Music,
+  Business: Briefcase,
+};
+
 export const CATEGORY_STYLES = {
-  Programming: 'bg-indigo-100 text-indigo-800',
-  Design: 'bg-pink-100 text-pink-800',
-  Video: 'bg-red-100 text-red-800',
-  Marketing: 'bg-amber-100 text-amber-800',
-  Writing: 'bg-emerald-100 text-emerald-800',
-  Languages: 'bg-sky-100 text-sky-800',
-  Music: 'bg-purple-100 text-purple-800',
-  Business: 'bg-slate-200 text-slate-800',
+  Programming: 'bg-indigo-50 text-indigo-700',
+  Design: 'bg-pink-50 text-pink-700',
+  Video: 'bg-rose-50 text-rose-700',
+  Marketing: 'bg-amber-50 text-amber-700',
+  Writing: 'bg-emerald-50 text-emerald-700',
+  Languages: 'bg-sky-50 text-sky-700',
+  Music: 'bg-fuchsia-50 text-fuchsia-700',
+  Business: 'bg-slate-100 text-slate-700',
 };
 
 export const STATUS_STYLES = {
-  pending: 'bg-amber-100 text-amber-800',
-  accepted: 'bg-sky-100 text-sky-800',
-  rejected: 'bg-red-100 text-red-800',
-  completed: 'bg-emerald-100 text-emerald-800',
+  pending: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
+  accepted: 'bg-primary-soft text-primary ring-1 ring-primary/20',
+  rejected: 'bg-red-50 text-red-600 ring-1 ring-red-200',
+  completed: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
 };

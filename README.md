@@ -20,6 +20,12 @@ npm run dev
 
 End-to-end API test (needs a freshly seeded backend running): `cd backend && npm run e2e`.
 
+## Design
+
+Premium ed-tech look: Poppins headings + Inter body, indigo-violet → orchid gradient (`#5B4CF5 → #C026D3`), rounded-2xl cards with soft shadows, pill buttons, DiceBear "notionists" avatars (initials fallback), lucide icons, Recharts skill graph. Toasts for every success/error, skeleton loaders and friendly empty states on every page, scroll fade-ins, mobile hamburger + bottom nav.
+
+Routes: `/` home (public), `/marketplace` (public, filters via `?q=&category=&level=`), `/login` (`?mode=signup`), and `/matches`, `/dashboard`, `/profile` (log-in required).
+
 ## Features
 
 1. **Login / sign up** — pick one of the 12 seeded students or sign up with name + email. Current user lives in `localStorage`. Profile page edits info and offered (with level) / desired skills.

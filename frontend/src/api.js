@@ -23,6 +23,7 @@ export const api = {
   createStudent: (body) => request('/students', { method: 'POST', body }),
   updateStudent: (id, body) => request(`/students/${id}`, { method: 'PUT', body }),
   matches: (userId) => request(`/matches/${userId}`),
+  exchanges: (userId) => request(userId ? `/exchanges?userId=${encodeURIComponent(userId)}` : '/exchanges'),
   dashboard: (userId) => request(`/exchanges/dashboard/${userId}`),
   createExchange: (body) => request('/exchanges', { method: 'POST', body }),
   setExchangeStatus: (id, status, actorId) =>

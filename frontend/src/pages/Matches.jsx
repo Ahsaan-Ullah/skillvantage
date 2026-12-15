@@ -1,85 +1,67 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Sparkles, Users } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { Avatar, Empty, ErrorBox, SkillBadge } from '../components/ui';
-import ExchangeModal from '../components/ExchangeModal';
+import { useToast } from '../components/Toast';
+import { useSwapRequest } from '../components/ExchangeModal';
+import { MatchCard } from '../components/Cards';
+import { Empty, ErrorBox, PageHeader, Reveal, SkeletonGrid } from '../components/ui';
 
-function ScoreRing({ score, mutual }) {
-  return (
-    <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-4 ${mutual ? 'border-emerald-500 text-emerald-700' : 'border-amber-400 text-amber-700'}`}>
-      <span className="text-lg font-bold leading-none">{score}%</span>
-      <span className="text-[10px] uppercase">match</span>
-    </div>
-  );
-}
+const TABS = [
+  { key: 'all', label: 'All matches' },
+  { key: 'mutual', label: 'Mutual' },
+  { key: 'one-way', label: 'One-way' },
+];
 
 export default function Matches() {
   const { user } = useAuth();
+  const toast = useToast();
   const [matches, setMatches] = useState(null);
   const [error, setError] = useState(null);
-  const [modal, setModal] = useState(null);
-  const [toast, setToast] = useState('');
+  const [tab, setTab] = useState('all');
+  const [request, modal] = useSwapRequest();
 
-  useEffect(() => { api.matches(user.id).then(setMatches).catch(setError); }, [user]);
+  useEffect(() => {
+    api.matches(user.id).then(setMatches).catch((err) => { setError(err); toast.error(err); });
+  }, [user, toast]);
 
-  if (error) return <ErrorBox error={error} />;
-  if (!matches) return <p className="text-slate-500">Finding matches…</p>;
+  const shown = (matches || []).filter((m) => tab === 'all' || m.matchType === tab);
+  const count = (k) => (matches || []).filter((m) => k === 'all' || m.matchType === k).length;
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold">Your Matches</h1>
-        <p className="text-sm text-slate-500">
-          <b className="text-emerald-700">Mutual</b>: you can teach each other.{' '}
-          <b className="text-amber-700">One-way</b>: only one side has what the other wants.
-        </p>
-      </div>
-      {toast && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700">{toast}</p>}
-
-      {matches.length === 0 ? (
-        <Empty>No matches yet. <Link to="/profile" className="font-semibold text-indigo-600 underline">Add skills to your profile</Link> to find swap partners.</Empty>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {matches.map((m) => {
-            const mutual = m.matchType === 'mutual';
-            return (
-              <article key={m.student.id} className="card flex gap-4">
-                <ScoreRing score={m.score} mutual={mutual} />
-                <div className="min-w-0 flex-1 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Avatar student={m.student} size="sm" />
-                    <div className="min-w-0">
-                      <h2 className="truncate font-semibold">{m.student.name}</h2>
-                      <p className="truncate text-xs text-slate-500">{m.student.department} · {m.student.university}</p>
-                    </div>
-                    <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-semibold ${mutual ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-                      {mutual ? '⇄ Mutual' : '→ One-way'}
-                    </span>
-                  </div>
-                  {m.youTeach.length > 0 && (
-                    <div className="text-sm"><span className="text-slate-500">You teach: </span>
-                      <span className="inline-flex flex-wrap gap-1">{m.youTeach.map((s) => <SkillBadge key={s.name} skill={s} />)}</span></div>
-                  )}
-                  {m.youLearn.length > 0 && (
-                    <div className="text-sm"><span className="text-slate-500">You learn: </span>
-                      <span className="inline-flex flex-wrap gap-1">{m.youLearn.map((s) => <SkillBadge key={s.name} skill={s} />)}</span></div>
-                  )}
-                  <button className="btn-primary px-2 py-1 text-xs"
-                    onClick={() => setModal({ target: m.student, teach: m.youTeach[0]?.name, learn: m.youLearn[0]?.name })}>
-                    Propose swap
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+    <>
+      <PageHeader title="Your Matches" crumbs={['Matches']}
+        subtitle="Mutual matches can teach each other. One-way matches have what only one side wants." />
+      <div className="container-page py-8">
+        <div className="mb-6 flex flex-wrap gap-2" role="tablist">
+          {TABS.map((t) => (
+            <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${tab === t.key ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-line hover:text-primary'}`}>
+              {t.key === 'mutual' && <Sparkles size={13} className="mr-1 inline" />}{t.label}
+              {matches && <span className="ml-1.5 opacity-60">{count(t.key)}</span>}
+            </button>
+          ))}
         </div>
-      )}
 
-      {modal && (
-        <ExchangeModal target={modal.target} initialTeach={modal.teach} initialLearn={modal.learn} onClose={() => setModal(null)}
-          onSent={(ex) => setToast(`Request sent to ${ex.to.name}.`)} />
-      )}
-    </div>
+        <ErrorBox error={error} />
+        {!matches && !error ? <SkeletonGrid count={4} className="grid gap-5 md:grid-cols-2" />
+          : shown.length === 0 ? (
+            <Empty icon={Users} title={matches?.length ? `No ${tab} matches` : 'No matches yet'}
+              action={<Link to="/profile" className="btn-primary btn-sm">Update my skills</Link>}>
+              Add more skills you can teach and want to learn — new matches appear instantly.
+            </Empty>
+          ) : (
+            <div className="grid gap-5 md:grid-cols-2">
+              {shown.map((m, i) => (
+                <Reveal key={m.student.id} delay={(i % 4) * 60}>
+                  <MatchCard me={user} match={m} onPropose={(x) => request(x.student, { teach: x.youTeach[0]?.name, learn: x.youLearn[0]?.name })} />
+                </Reveal>
+              ))}
+            </div>
+          )}
+      </div>
+      {modal}
+    </>
   );
 }
