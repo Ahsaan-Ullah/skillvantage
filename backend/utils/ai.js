@@ -8,6 +8,10 @@ export const AI_FALLBACK_MESSAGE =
 
 export class AIError extends Error {}
 
+// The UI is emoji-free; models sometimes add them anyway.
+const EMOJI_RE = /[\p{Extended_Pictographic}\p{Regional_Indicator}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{200D}\u{20E3}]/gu;
+export const stripEmoji = (text) => text.replace(EMOJI_RE, '').replace(/[ \t]{2,}/g, ' ').replace(/ +([.,!?])/g, '$1').trim();
+
 export const aiConfigured = () => Boolean(process.env.OPENROUTER_API_KEY);
 
 /** Sends a chat completion and returns the assistant's text. Throws AIError on any failure. */
@@ -40,7 +44,7 @@ export async function chatCompletion(messages, { maxTokens = 800, timeoutMs = DE
     throw new AIError(`OpenRouter ${res.status}: ${body.slice(0, 200)}`);
   }
   const data = await res.json();
-  const text = data.choices?.[0]?.message?.content?.trim();
+  const text = stripEmoji(data.choices?.[0]?.message?.content ?? '');
   if (!text) throw new AIError('AI returned an empty response');
   return text;
 }

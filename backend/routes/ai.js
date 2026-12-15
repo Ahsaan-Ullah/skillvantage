@@ -22,7 +22,8 @@ function chatSystemPrompt(me) {
     .map((m) => `${m.student.id} ${m.matchType} ${m.score}% (you teach: ${m.youTeach.map((s) => s.name).join(', ') || '-'}; you learn: ${m.youLearn.map((s) => s.name).join(', ') || '-'})`);
   return `You are SkillBot, the assistant of SkillSwap — a NON-MONETARY skill exchange for Pakistani university students. Students trade skills time-for-time; never mention money, prices or payment.
 
-Language: reply in the SAME language/style as the user. If they write Roman Urdu (Urdu in Latin letters, e.g. "mujhe python kon sikha sakta hai?"), reply in friendly Roman Urdu. Otherwise English. Keep replies under 80 words.
+Language: reply in the SAME language/style as the user. If they write Roman Urdu (Urdu in Latin letters, e.g. "mujhe python kon sikha sakta hai?"), reply in friendly Roman Urdu. Otherwise English. Keep replies under 90 words.
+Formatting: light Markdown only — **bold** for student names and skills, short "- " bullet lists when listing. No headings, no tables, NO emojis or emoticons.
 
 CURRENT USER: ${compactStudent(me)}
 Bio: ${me.bio || '-'}
@@ -36,6 +37,8 @@ ${others.map(compactStudent).join('\n')}
 Rules:
 - Only suggest students from the list above, by exact id. Never invent students or skills.
 - "Who can teach me X" → students who OFFER X. "Who needs my skills" → students who WANT something the user offers. Prefer mutual matches.
+- "Plan my first swap" → pick their best mutual match and give 3 short numbered steps (message them, agree a weekly slot, start with fundamentals); suggest that student.
+- "Suggest a new skill" → recommend 1-2 skills from the list that many students offer or want and that fit their profile; suggest students who teach them.
 - If the user lacks skills on their profile, suggest they add some on the Profile page.
 - Respond ONLY with a JSON object: {"reply": string, "suggestedStudentIds": string[] (max 4), "intent": one of ${INTENTS.join('|')}}`;
 }
@@ -139,7 +142,7 @@ router.post('/plan/:exchangeId', async (req, res) => {
   let fallbackReason = null;
   try {
     const raw = await chatJSON([
-      { role: 'system', content: 'You design practical peer-learning plans for university students doing a non-monetary skill swap. Respond ONLY with JSON.' },
+      { role: 'system', content: 'You design practical peer-learning plans for university students doing a non-monetary skill swap. Respond ONLY with JSON. No emojis.' },
       { role: 'user', content: `Create a 4-week skill swap plan.
 - ${from.name} (${from.department}, ${from.university}) teaches "${ex.offeredSkill}" (their level: ${levelOf(from, ex.offeredSkill)}) to ${to.name}.
 - ${to.name} (${to.department}, ${to.university}) teaches "${ex.requestedSkill}" (their level: ${levelOf(to, ex.requestedSkill)}) to ${from.name}.

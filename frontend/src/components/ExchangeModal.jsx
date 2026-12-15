@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeftRight, BookOpen, GraduationCap, X } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, BookOpen, GraduationCap, X } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { validateExchange } from '../validate';
@@ -41,7 +41,7 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
   const noSkills = user.offeredSkills.length === 0;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <form onClick={(e) => e.stopPropagation()} onSubmit={submit} noValidate
         className="max-h-[92vh] w-full max-w-lg animate-fade-up space-y-5 overflow-y-auto rounded-t-3xl bg-white p-6 shadow-lift sm:rounded-3xl sm:p-7"
         role="dialog" aria-modal="true" aria-labelledby="swap-title">
@@ -61,7 +61,7 @@ export default function ExchangeModal({ target, initialTeach = '', initialLearn 
         {noSkills ? (
           <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-800">
             You need at least one skill to teach before proposing a swap.{' '}
-            <Link to="/profile" onClick={onClose} className="font-semibold underline">Add one on your profile →</Link>
+            <Link to="/profile" onClick={onClose} className="inline-flex items-center gap-1 font-semibold underline">Add one on your profile <ArrowRight size={14} /></Link>
           </div>
         ) : (
           <>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Building2, GraduationCap, Plus, Sparkles, Target } from 'lucide-react';
+import { BookOpen, Building2, Check, GraduationCap, Plus, Sparkles, Target } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { CATEGORIES, LEVELS } from '../constants';
@@ -79,7 +79,7 @@ function AISkillHelper({ user, onAdd }) {
       const res = await api.aiSuggestSkills(user.id, text);
       setResult(res);
       if (res.fallback) toast.info(res.fallback);
-      else toast.success(`Found ${res.offeredSkills.length + res.desiredSkills.length} skill suggestions ✨`);
+      else toast.success(`Found ${res.offeredSkills.length + res.desiredSkills.length} skill suggestions`);
     } catch (err) {
       setError(err);
       toast.error(err);
@@ -105,7 +105,7 @@ function AISkillHelper({ user, onAdd }) {
               <button key={s.name} type="button" disabled={added} onClick={() => onAdd(kind, [s])}
                 className="rounded-full border border-dashed border-primary/40 transition hover:border-solid hover:bg-white disabled:border-solid disabled:border-emerald-300 disabled:opacity-60"
                 title={added ? 'Added' : 'Click to add'}>
-                <span className="flex items-center gap-1 pr-2.5"><SkillBadge skill={s} /><span className="text-xs font-bold text-primary">{added ? '✓' : '+'}</span></span>
+                <span className="flex items-center gap-1 pr-2.5"><SkillBadge skill={s} /><span className="text-primary">{added ? <Check size={13} strokeWidth={3} /> : <Plus size={13} strokeWidth={3} />}</span></span>
               </button>
             );
           })}
@@ -153,7 +153,7 @@ export default function Profile() {
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  async function save(patch, successMessage = 'Profile saved ✓') {
+  async function save(patch, successMessage = 'Profile saved') {
     setError(null);
     setSaving(true);
     try {
@@ -224,13 +224,13 @@ export default function Profile() {
         <div className="space-y-6 lg:col-span-3">
           <ErrorBox error={error} />
           <AISkillHelper user={user} onAdd={(kind, skills) =>
-            save({ [kind]: [...user[kind], ...skills.filter((s) => !has(user[kind], s))] }, `Added ${skills.length} skill${skills.length === 1 ? '' : 's'} ✓`)} />
+            save({ [kind]: [...user[kind], ...skills.filter((s) => !has(user[kind], s))] }, `Added ${skills.length} skill${skills.length === 1 ? '' : 's'}`)} />
           <SkillEditor title="Skills I can teach" hint="These appear in the marketplace. Include your level." withLevel saving={saving}
             icon={GraduationCap} accent="bg-emerald-50 text-success"
-            skills={user.offeredSkills} onChange={(offeredSkills) => save({ offeredSkills }, 'Teaching skills updated ✓')} />
+            skills={user.offeredSkills} onChange={(offeredSkills) => save({ offeredSkills }, 'Teaching skills updated')} />
           <SkillEditor title="Skills I want to learn" hint="Used to find students who can teach you." saving={saving}
             icon={BookOpen} accent="bg-primary-soft text-primary"
-            skills={user.desiredSkills} onChange={(desiredSkills) => save({ desiredSkills }, 'Learning goals updated ✓')} />
+            skills={user.desiredSkills} onChange={(desiredSkills) => save({ desiredSkills }, 'Learning goals updated')} />
           {user.offeredSkills.length === 0 && user.desiredSkills.length === 0 && (
             <Empty icon={Target} title="Let's get you matched">
               Add one skill you can teach and one you want to learn — matches appear instantly.

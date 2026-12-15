@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowLeftRight, ChevronRight, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowLeftRight, ChevronRight, Sparkles, X } from 'lucide-react';
 import { CATEGORY_ICONS, CATEGORY_STYLES, STATUS_STYLES } from '../constants';
 
 const AVATAR_SIZES = { xs: 'h-6 w-6 text-[10px]', sm: 'h-9 w-9 text-xs', md: 'h-11 w-11 text-sm', lg: 'h-16 w-16 text-lg', xl: 'h-24 w-24 text-2xl' };
@@ -56,8 +56,8 @@ export function SkillBadge({ skill, onRemove }) {
       {skill.name}
       {skill.level && <span className="opacity-60">· {skill.level}</span>}
       {onRemove && (
-        <button type="button" onClick={onRemove} className="ml-0.5 rounded-full px-1 font-bold hover:bg-white/70 hover:text-red-600" aria-label={`Remove ${skill.name}`}>
-          ×
+        <button type="button" onClick={onRemove} className="ml-0.5 rounded-full p-0.5 hover:bg-white/70 hover:text-red-600" aria-label={`Remove ${skill.name}`}>
+          <X size={12} strokeWidth={2.5} />
         </button>
       )}
     </span>

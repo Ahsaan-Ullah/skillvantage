@@ -37,7 +37,7 @@ export default function Login() {
 
   function pick(s) {
     login(s);
-    toast.success(`Welcome back, ${s.name.split(' ')[0]}! 👋`);
+    toast.success(`Welcome back, ${s.name.split(' ')[0]}!`);
     navigate(from, { replace: true });
   }
 

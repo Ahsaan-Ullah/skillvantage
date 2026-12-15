@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, Clock, Handshake, Inbox, RefreshCw, Send, Trophy, Wand2, XCircle } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Clock, Handshake, Inbox, Lightbulb, RefreshCw, Send, Trophy, Wand2, XCircle } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useToast } from '../components/Toast';
@@ -31,7 +31,7 @@ function SwapPlan({ plan, me, onRegenerate, generating }) {
           </li>
         ))}
       </ol>
-      {plan.tips?.length > 0 && <p className="mt-3 rounded-lg bg-white p-2 text-xs text-muted">💡 {plan.tips.join(' · ')}</p>}
+      {plan.tips?.length > 0 && <p className="mt-3 flex gap-1.5 rounded-lg bg-white p-2 text-xs text-muted"><Lightbulb size={14} className="mt-px shrink-0 text-warning" /> {plan.tips.join(' · ')}</p>}
       <button className="btn-secondary btn-sm mt-3" disabled={generating} onClick={onRegenerate}>
         <RefreshCw size={13} className={generating ? 'animate-spin' : ''} /> {generating ? 'Generating…' : 'Regenerate'} <AIBadge />
       </button>
@@ -123,7 +123,7 @@ export default function Dashboard() {
     try {
       const res = await api.aiPlan(ex.id, user.id);
       if (res.fallback) toast.info(res.fallback);
-      else toast.success('Your AI swap plan is ready ✨');
+      else toast.success('Your AI swap plan is ready');
       await load();
     } catch (err) {
       toast.error(err);
@@ -140,7 +140,7 @@ export default function Dashboard() {
       toast.success({
         accepted: 'Swap accepted! Generating your plan…',
         rejected: 'Request declined.',
-        completed: 'Swap completed — congratulations! 🎉',
+        completed: 'Swap completed — congratulations!',
       }[status]);
       await load();
     } catch (err) {
@@ -201,7 +201,7 @@ export default function Dashboard() {
                 {data.accepted.length === 0 ? <ColumnEmpty>Accepted swaps and their AI plans appear here.</ColumnEmpty> : data.accepted.map(card)}
               </Column>
               <Column title="Completed" icon={Trophy} accent="bg-emerald-100 text-emerald-700" count={data.completed.length}>
-                {data.completed.length === 0 ? <ColumnEmpty>Finish a swap to earn your first trophy 🏆</ColumnEmpty> : data.completed.map(card)}
+                {data.completed.length === 0 ? <ColumnEmpty>Finish a swap to earn your first trophy.</ColumnEmpty> : data.completed.map(card)}
               </Column>
             </div>
             {data.rejected.length > 0 && (
