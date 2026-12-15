@@ -2,6 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import studentsRouter from './routes/students.js';
+import matchesRouter from './routes/matches.js';
+import exchangesRouter from './routes/exchanges.js';
 import { CATEGORIES, LEVELS } from './utils/constants.js';
 
 const app = express();
@@ -11,6 +13,8 @@ app.use(express.json({ limit: '100kb' }));
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.get('/api/meta', (_req, res) => res.json({ categories: CATEGORIES, levels: LEVELS }));
 app.use('/api/students', studentsRouter);
+app.use('/api/matches', matchesRouter);
+app.use('/api/exchanges', exchangesRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
