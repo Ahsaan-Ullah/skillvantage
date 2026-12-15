@@ -1,0 +1,50 @@
+# SkillSwap
+
+A non-monetary skill-exchange marketplace for university students: teach what you know, learn what you don't. No payments anywhere — every exchange is time-for-time.
+
+## Run
+
+```bash
+# backend (http://localhost:5000)
+cd backend
+cp .env.example .env      # optional: add OPENROUTER_API_KEY for AI learning plans
+npm install
+npm run seed              # reset db/data.json to seed data (also auto-seeds on first start)
+npm start
+
+# frontend (http://localhost:5173, proxies /api to :5000)
+cd frontend
+npm install
+npm run dev
+```
+
+End-to-end API test (needs a freshly seeded backend running): `cd backend && npm run e2e`.
+
+## Features
+
+1. **Login / sign up** — pick one of the 12 seeded students or sign up with name + email. Current user lives in `localStorage`. Profile page edits info and offered (with level) / desired skills.
+2. **Marketplace** — grid of every offered skill with the students teaching it.
+3. **Search & filter** — by skill or student name, category, and level.
+4. **Matching** (`backend/utils/matching.js`) — `GET /api/matches/:userId`.
+   - *Mutual*: you offer something they want **and** they offer something you want → 100 base, +10 per extra overlap (displayed score capped at 100, ranking uses the raw score).
+   - *One-way*: only one direction overlaps → 40 base (+5 if you're the learner), +10 per extra overlap, capped at 70.
+   - Each result includes `youTeach` / `youLearn` — the exact skills that swap.
+5. **Exchange requests** — choose a skill you teach + one you learn + message; recipient accepts/rejects; either side marks an accepted exchange completed. On accept, a 4-week learning plan is generated (OpenRouter if configured, otherwise a template).
+6. **Dashboard** — counts and lists for incoming/outgoing pending, accepted, completed (and declined).
+
+Demo scenario: log in as **Ayesha Khan** (offers Graphic Designing, wants Python) → Matches shows **Hamza Ali** as a 100% mutual match.
+
+## API
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/students`, `/api/students/:id` | |
+| POST | `/api/students` | `{name, email, ...}` — unique email |
+| PUT | `/api/students/:id` | partial update, incl. skill lists |
+| GET | `/api/matches/:userId` | sorted matches |
+| GET | `/api/exchanges?userId=` | |
+| GET | `/api/exchanges/dashboard/:userId` | `{counts, incoming, outgoing, accepted, completed, rejected}` |
+| POST | `/api/exchanges` | `{fromId, toId, offeredSkill, requestedSkill, message}` |
+| PATCH | `/api/exchanges/:id/status` | `{status, actorId}` — accept/reject by recipient (pending only); complete by either (accepted only) |
+
+Data is stored in `backend/db/data.json` (git-ignored, created from `db/seedData.js`).
