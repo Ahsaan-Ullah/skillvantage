@@ -11,7 +11,7 @@ export class AIError extends Error {}
 export const aiConfigured = () => Boolean(process.env.OPENROUTER_API_KEY);
 
 /** Sends a chat completion and returns the assistant's text. Throws AIError on any failure. */
-export async function chatCompletion(messages, { json = false, maxTokens = 800, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+export async function chatCompletion(messages, { maxTokens = 800, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   if (!aiConfigured()) throw new AIError('OPENROUTER_API_KEY is not set');
   let res;
   try {
@@ -28,7 +28,8 @@ export async function chatCompletion(messages, { json = false, maxTokens = 800, 
         messages,
         max_tokens: maxTokens,
         temperature: 0.4,
-        ...(json && { response_format: { type: 'json_object' } }),
+        // Short structured tasks: hidden reasoning can consume the whole max_tokens budget and leave content empty.
+        reasoning: { enabled: false },
       }),
     });
   } catch (err) {
@@ -44,15 +45,18 @@ export async function chatCompletion(messages, { json = false, maxTokens = 800, 
   return text;
 }
 
-/** Like chatCompletion, but parses a JSON object out of the reply (tolerates ```json fences / extra prose). */
+/**
+ * Like chatCompletion, but parses a JSON object out of the reply (tolerates ```json fences / extra prose).
+ * JSON is requested via the prompt; OpenRouter's response_format truncated replies from some models.
+ */
 export async function chatJSON(messages, opts) {
-  const text = await chatCompletion(messages, { ...opts, json: true });
+  const text = await chatCompletion(messages, opts);
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new AIError('AI did not return JSON');
+  if (start === -1 || end <= start) throw Object.assign(new AIError('AI did not return JSON'), { raw: text.slice(0, 300) });
   try {
     return JSON.parse(text.slice(start, end + 1));
   } catch {
-    throw new AIError('AI returned malformed JSON');
+    throw Object.assign(new AIError('AI returned malformed JSON'), { raw: text.slice(0, 300) });
   }
 }

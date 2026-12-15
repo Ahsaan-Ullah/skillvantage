@@ -27,4 +27,7 @@ export const api = {
   createExchange: (body) => request('/exchanges', { method: 'POST', body }),
   setExchangeStatus: (id, status, actorId) =>
     request(`/exchanges/${id}/status`, { method: 'PATCH', body: { status, actorId } }),
+  aiChat: (userId, message, history) => request('/ai/chat', { method: 'POST', body: { userId, message, history } }),
+  aiPlan: (exchangeId, actorId) => request(`/ai/plan/${exchangeId}`, { method: 'POST', body: { actorId } }),
+  aiSuggestSkills: (userId, about) => request('/ai/suggest-skills', { method: 'POST', body: { userId, about } }),
 };

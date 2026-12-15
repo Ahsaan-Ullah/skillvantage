@@ -32,6 +32,14 @@ End-to-end API test (needs a freshly seeded backend running): `cd backend && npm
 5. **Exchange requests** — choose a skill you teach + one you learn + message; recipient accepts/rejects; either side marks an accepted exchange completed. On accept, a 4-week learning plan is generated (OpenRouter if configured, otherwise a template).
 6. **Dashboard** — counts and lists for incoming/outgoing pending, accepted, completed (and declined).
 
+### AI features (OpenRouter, backend only)
+
+`backend/utils/ai.js` calls OpenRouter with `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` from `.env` (20–30 s timeout). The key never reaches the browser. Every AI element shows a ✨ **AI** badge; when the AI fails, each feature falls back gracefully and the badge reads **AI off**.
+
+- **SkillBot** — floating chat (bottom-right), English + Roman Urdu, quick-question chips, suggested students as mini cards with **Send request**. `POST /api/ai/chat {userId, message, history?}` → `{reply, suggestedStudentIds, suggestedStudents, intent, ai}`. Fallback: matching-engine suggestions.
+- **AI Swap Plan** — generated automatically when an exchange is accepted; 4 weeks with a session in each direction every week; **Regenerate** button on the card. `POST /api/ai/plan/:exchangeId {actorId}` → saved in `exchange.aiPlan`. Fallback: template plan.
+- **Profile helper** — "Tell us about yourself" → **Suggest skills with AI** → one-click add (or Add all). `POST /api/ai/suggest-skills {userId, about}`. Fallback: message to add skills manually.
+
 Demo scenario: log in as **Ayesha Khan** (offers Graphic Designing, wants Python) → Matches shows **Hamza Ali** as a 100% mutual match.
 
 ## API

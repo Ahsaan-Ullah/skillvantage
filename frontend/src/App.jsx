@@ -6,6 +6,7 @@ import Profile from './pages/Profile';
 import Marketplace from './pages/Marketplace';
 import Matches from './pages/Matches';
 import Dashboard from './pages/Dashboard';
+import SkillBot from './components/SkillBot';
 
 function Nav() {
   const { user, logout } = useAuth();
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <SkillBot key={user.id} />
     </>
   );
 }

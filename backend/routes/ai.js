@@ -201,7 +201,7 @@ JSON: {"offeredSkills":[{"name":string,"category":string,"level":string}],"desir
       ai: true,
     });
   } catch (err) {
-    console.warn('Skill suggestion fallback:', err.message);
+    console.warn('Skill suggestion fallback:', err.message, err.raw ?? '');
     res.json({ offeredSkills: [], desiredSkills: [], ai: false,
       fallback: 'AI suggestions are unavailable right now — please add your skills manually below.' });
   }

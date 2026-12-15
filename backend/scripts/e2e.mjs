@@ -23,7 +23,15 @@ ok(r.s === 403, 'sender cannot accept own request');
 r = await j(`/exchanges/${ex.id}/status`, { method: 'PATCH', body: { status: 'completed', actorId: ha.id } });
 ok(r.s === 400, 'cannot complete a pending exchange');
 r = await j(`/exchanges/${ex.id}/status`, { method: 'PATCH', body: { status: 'accepted', actorId: ha.id } });
-ok(r.s === 200 && r.d.status === 'accepted' && r.d.aiPlan, 'Hamza accepts; plan generated');
+ok(r.s === 200 && r.d.status === 'accepted', 'Hamza accepts');
+r = await j(`/ai/plan/${ex.id}`, { method: 'POST', body: { actorId: ha.id } });
+const plan = r.d.exchange?.aiPlan;
+ok(r.s === 200 && plan?.weeks?.length === 4 && plan.weeks.every(w => new Set(w.sessions.map(s => s.teacher)).size === 2),
+  `4-week swap plan, both directions every week (source: ${plan?.source})`);
+r = await j('/ai/chat', { method: 'POST', body: { userId: ay.id, message: 'Mujhe Python kaun sikha sakta hai?' } });
+ok(r.s === 200 && r.d.suggestedStudentIds.includes(ha.id), `SkillBot (Roman Urdu) suggests Hamza [ai=${r.d.ai}]: ${r.d.reply.slice(0, 80)}…`);
+r = await j('/ai/suggest-skills', { method: 'POST', body: { userId: ay.id, about: 'I design logos and posters, and want to learn coding and video editing' } });
+ok(r.s === 200 && Array.isArray(r.d.offeredSkills), `AI skill suggestions [ai=${r.d.ai}]: ${r.d.desiredSkills.map(s => s.name).join(', ')}`);
 ok((await j('/exchanges/dashboard/' + ay.id)).d.counts.accepted === 1, 'Ayesha dashboard: 1 accepted');
 r = await j(`/exchanges/${ex.id}/status`, { method: 'PATCH', body: { status: 'completed', actorId: ay.id } });
 ok(r.s === 200 && r.d.status === 'completed', 'Ayesha marks completed');
@@ -36,4 +44,3 @@ r = await j('/students/' + ay.id, { method: 'PUT', body: { offeredSkills: [{ nam
 ok(r.s === 400 && r.d.errors.length === 3, 'profile skill validation: ' + r.d.errors.join(' | '));
 r = await j('/students', { method: 'POST', body: { name: 'Test User', email: 'ayesha.khan@nust.edu.pk' } });
 ok(r.s === 400, 'duplicate email blocked');
-console.log('Plan:\n' + ex.id, (await j('/exchanges?userId=' + ay.id)).d.find(e => e.id === ex.id).aiPlan);

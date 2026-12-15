@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { Avatar, Empty, ErrorBox, StatusBadge } from '../components/ui';
+import { AIBadge, Avatar, Empty, ErrorBox, StatusBadge } from '../components/ui';
 
 const SECTIONS = [
   { key: 'incoming', title: 'Incoming requests', hint: 'Waiting for your answer' },
@@ -11,7 +11,39 @@ const SECTIONS = [
   { key: 'rejected', title: 'Declined', hint: '' },
 ];
 
-function ExchangeCard({ ex, me, onAction, busy }) {
+function SwapPlan({ plan, me, onRegenerate, generating }) {
+  const isAI = plan.source === 'ai';
+  return (
+    <details className="rounded-lg border border-indigo-100 bg-indigo-50/50 p-2 text-sm" open>
+      <summary className="flex cursor-pointer items-center gap-2 font-medium text-indigo-700">
+        4-week swap plan <AIBadge off={!isAI} />
+      </summary>
+      <ol className="mt-2 space-y-2">
+        {plan.weeks.map((w) => (
+          <li key={w.week}>
+            <div className="text-xs font-semibold text-slate-700">Week {w.week}{w.goal && ` — ${w.goal}`}</div>
+            <ul className="mt-1 space-y-0.5">
+              {w.sessions.map((s, i) => (
+                <li key={i} className="text-xs text-slate-600">
+                  <span className={`font-medium ${s.teacher === me.name ? 'text-emerald-700' : 'text-sky-700'}`}>
+                    {s.teacher === me.name ? 'You teach' : `${s.teacher.split(' ')[0]} teaches`}
+                  </span>{' '}
+                  ({s.minutes} min): {s.topic}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {plan.tips?.length > 0 && <p className="mt-2 text-xs text-slate-500">💡 {plan.tips.join(' · ')}</p>}
+      <button className="btn-secondary mt-2 px-2 py-1 text-xs" disabled={generating} onClick={onRegenerate}>
+        {generating ? 'Generating…' : '↻ Regenerate'} <AIBadge />
+      </button>
+    </details>
+  );
+}
+
+function ExchangeCard({ ex, me, onAction, onPlan, busy, generating }) {
   const iAmSender = ex.fromId === me.id;
   const other = iAmSender ? ex.to : ex.from;
   const iTeach = iAmSender ? ex.offeredSkill : ex.requestedSkill;
@@ -30,11 +62,12 @@ function ExchangeCard({ ex, me, onAction, busy }) {
         You teach <b>{iTeach}</b> <span className="text-slate-400">⇄</span> you learn <b>{iLearn}</b>
       </p>
       {ex.message && <p className="rounded-lg bg-slate-50 p-2 text-sm italic text-slate-600">“{ex.message}”</p>}
-      {ex.aiPlan && (
-        <details className="text-sm">
-          <summary className="cursor-pointer font-medium text-indigo-600">Suggested learning plan</summary>
-          <pre className="mt-2 whitespace-pre-wrap font-sans text-slate-700">{ex.aiPlan}</pre>
-        </details>
+      {ex.aiPlan?.weeks ? (
+        <SwapPlan plan={ex.aiPlan} me={me} generating={generating} onRegenerate={() => onPlan(ex)} />
+      ) : ['accepted', 'completed'].includes(ex.status) && (
+        <button className="btn-secondary px-2 py-1 text-xs" disabled={generating} onClick={() => onPlan(ex)}>
+          {generating ? 'Generating swap plan…' : 'Generate 4-week swap plan'} <AIBadge />
+        </button>
       )}
       <div className="flex gap-2">
         {ex.status === 'pending' && !iAmSender && (
@@ -56,21 +89,41 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [planningId, setPlanningId] = useState(null);
+  const [notice, setNotice] = useState('');
 
   const load = useCallback(() => api.dashboard(user.id).then(setData).catch(setError), [user.id]);
   useEffect(() => { load(); }, [load]);
 
+  async function onPlan(ex) {
+    setPlanningId(ex.id);
+    setError(null);
+    try {
+      const res = await api.aiPlan(ex.id, user.id);
+      setNotice(res.fallback || '');
+      await load();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPlanningId(null);
+    }
+  }
+
   async function onAction(ex, status) {
     setBusyId(ex.id);
     setError(null);
+    setNotice('');
     try {
       await api.setExchangeStatus(ex.id, status, user.id);
       await load();
     } catch (err) {
       setError(err);
+      return;
     } finally {
       setBusyId(null);
     }
+    // Accepting kicks off the AI swap plan.
+    if (status === 'accepted') onPlan(ex);
   }
 
   if (!data) return error ? <ErrorBox error={error} /> : <p className="text-slate-500">Loading exchanges…</p>;
@@ -94,6 +147,7 @@ export default function Dashboard() {
         ))}
       </div>
       <ErrorBox error={error} />
+      {notice && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{notice}</p>}
       {SECTIONS.filter((s) => s.key !== 'rejected' || data.rejected.length).map((section) => (
         <section key={section.key} className="space-y-3">
           <div>
@@ -103,7 +157,8 @@ export default function Dashboard() {
           {data[section.key].length === 0 ? <Empty>Nothing here yet.</Empty> : (
             <div className="grid gap-3 md:grid-cols-2">
               {data[section.key].map((ex) => (
-                <ExchangeCard key={ex.id} ex={ex} me={user} onAction={onAction} busy={busyId === ex.id} />
+                <ExchangeCard key={ex.id} ex={ex} me={user} onAction={onAction} onPlan={onPlan}
+                  busy={busyId === ex.id} generating={planningId === ex.id} />
               ))}
             </div>
           )}

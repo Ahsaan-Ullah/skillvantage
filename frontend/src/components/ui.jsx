@@ -28,6 +28,18 @@ export function SkillBadge({ skill, onRemove }) {
   );
 }
 
+/** Marks every AI-powered element. `off` = AI fell back to a non-AI answer. */
+export function AIBadge({ off = false, className = '' }) {
+  return (
+    <span
+      title={off ? 'AI unavailable — non-AI fallback shown' : 'AI-powered'}
+      className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white ${off ? 'bg-slate-400' : 'bg-gradient-to-r from-fuchsia-500 to-indigo-600'} ${className}`}
+    >
+      ✨ AI{off && ' off'}
+    </span>
+  );
+}
+
 export function StatusBadge({ status }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${STATUS_STYLES[status]}`}>{status}</span>;
 }
