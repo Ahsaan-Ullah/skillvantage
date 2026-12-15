@@ -1,5 +1,11 @@
 # Skillvantage — Exchange skills. Gain an advantage.
 
+## Demo Video
+
+**[Watch the demo video (MP4, 27 MB)](https://github.com/Ahsaan-Ullah/skillvantage/blob/main/demo/skillvantage-demo.mp4)**: the file is in this repo at [`demo/skillvantage-demo.mp4`](demo/skillvantage-demo.mp4).
+
+Backup link: [Google Drive](https://drive.google.com/file/d/1BV3Dj9zjri_NBYiBLEZgrGFKtRz07Kjn/view?usp=sharing)
+
 **Skillvantage is a free, non-monetary marketplace where university students trade skills time-for-time: you teach what you know and learn what you don't, matched automatically and guided by AI.**
 
 ![Skillvantage home page](docs/screenshots/home.png)
