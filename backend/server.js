@@ -4,6 +4,8 @@ import cors from 'cors';
 import studentsRouter from './routes/students.js';
 import matchesRouter from './routes/matches.js';
 import exchangesRouter from './routes/exchanges.js';
+import aiRouter from './routes/ai.js';
+import { aiConfigured } from './utils/ai.js';
 import { CATEGORIES, LEVELS } from './utils/constants.js';
 
 const app = express();
@@ -11,10 +13,11 @@ app.use(cors());
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
-app.get('/api/meta', (_req, res) => res.json({ categories: CATEGORIES, levels: LEVELS }));
+app.get('/api/meta', (_req, res) => res.json({ categories: CATEGORIES, levels: LEVELS, aiEnabled: aiConfigured() }));
 app.use('/api/students', studentsRouter);
 app.use('/api/matches', matchesRouter);
 app.use('/api/exchanges', exchangesRouter);
+app.use('/api/ai', aiRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 

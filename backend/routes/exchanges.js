@@ -3,7 +3,6 @@ import { db } from '../db/store.js';
 import { newId } from '../utils/id.js';
 import { STATUSES } from '../utils/constants.js';
 import { normSkill, validateExchange, ValidationError } from '../utils/validate.js';
-import { generatePlan } from '../utils/aiPlan.js';
 import { findStudent } from './students.js';
 
 const router = Router();
@@ -87,7 +86,8 @@ const TRANSITIONS = {
 };
 
 // PATCH /api/exchanges/:id/status  { status, actorId }
-router.patch('/:id/status', async (req, res) => {
+// The AI swap plan is generated separately via POST /api/ai/plan/:exchangeId.
+router.patch('/:id/status', (req, res) => {
   const ex = db.exchanges.find((e) => e.id === req.params.id);
   if (!ex) return res.status(404).json({ error: 'Exchange not found' });
 
@@ -97,12 +97,6 @@ router.patch('/:id/status', async (req, res) => {
   if (ex.status !== rule.from) throw new ValidationError([`cannot mark a ${ex.status} exchange as ${status}`]);
   if (!rule.who(ex, actorId)) return res.status(403).json({ error: `You are not allowed to mark this exchange ${status}` });
 
-  if (status === 'accepted') {
-    const plan = await generatePlan(findStudent(ex.fromId), findStudent(ex.toId), ex.offeredSkill, ex.requestedSkill);
-    // Another request may have changed the status while the plan was generating.
-    if (ex.status !== rule.from) throw new ValidationError([`exchange is already ${ex.status}`]);
-    ex.aiPlan = plan;
-  }
   ex.status = status;
   ex.updatedAt = new Date().toISOString();
   db.save();
